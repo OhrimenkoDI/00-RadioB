@@ -1,0 +1,8 @@
+* Основная программа
+
+_SCREEN.Caption="Краны"
+_SCREEN.WindowState = 2
+*_SCREEN.Closable = .F.
+
+
+DO "set" WITH .T.

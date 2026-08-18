@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RadioB — склад радиокомпонентов</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <section id="login-screen" class="login-screen">
+    <form id="login-form" class="login-box">
+      <h1>RadioB</h1>
+      <p class="subtitle">Учёт радиокомпонентов и документации</p>
+      <label>Логин
+        <input type="text" id="login-username" autocomplete="username" required />
+      </label>
+      <label>Пароль
+        <input type="password" id="login-password" autocomplete="current-password" required />
+      </label>
+      <div id="login-error" class="error-text"></div>
+      <button type="submit">Войти</button>
+    </form>
+  </section>
+
+  <section id="app-screen" class="app-screen hidden">
+    <header class="topbar">
+      <div class="topbar-title">RadioB — Документы</div>
+      <div class="topbar-user">
+        <span id="current-user"></span>
+        <button id="logout-btn" class="link-btn">Выйти</button>
+      </div>
+    </header>
+
+    <main class="panes">
+      <!-- LEFT PANE: components -->
+      <section class="pane pane-left">
+        <h2>Фильтр</h2>
+        <div class="filter-row">
+          <input type="text" id="filter-q" placeholder="поиск по номиналу, типу, корпусу, описанию" />
+          <button id="filter-clear">Очистить</button>
+          <input type="text" id="filter-cell" placeholder="ячейка" />
+        </div>
+
+        <div class="list-wrap">
+          <table class="component-table">
+            <thead>
+              <tr>
+                <th>Номинал</th>
+                <th>Тип</th>
+                <th>Корпус</th>
+                <th>Ячейка</th>
+              </tr>
+            </thead>
+            <tbody id="component-rows"></tbody>
+          </table>
+        </div>
+
+        <form id="component-form" class="card-form">
+          <div class="grid-3">
+            <label>Номинал
+              <input type="text" id="f-nomin" list="dl-nomin-noop" />
+            </label>
+            <label>Значение
+              <input type="number" step="any" id="f-value" />
+            </label>
+            <label>Тип
+              <input type="text" id="f-type" list="dl-types" />
+              <datalist id="dl-types"></datalist>
+            </label>
+          </div>
+          <div class="grid-3">
+            <label>Корпус
+              <input type="text" id="f-case" list="dl-cases" />
+              <datalist id="dl-cases"></datalist>
+            </label>
+            <label>Количество
+              <input type="number" step="1" id="f-quantity" />
+            </label>
+            <label>Ячейка
+              <input type="text" id="f-cell" list="dl-cells" />
+              <datalist id="dl-cells"></datalist>
+            </label>
+          </div>
+          <label>Описание
+            <textarea id="f-description" rows="4"></textarea>
+          </label>
+
+          <div class="btn-row">
+            <button type="button" id="btn-edit">Изменить</button>
+            <button type="submit" id="btn-save" disabled>Сохранить</button>
+            <button type="button" id="btn-add">Добавить</button>
+            <button type="button" id="btn-delete">Удалить</button>
+            <button type="button" id="btn-copy">Копировать</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- RIGHT PANE: documents -->
+      <section class="pane pane-right">
+        <h2>Название</h2>
+        <input type="text" id="doc-search" placeholder="поиск по названию документа" />
+
+        <div class="list-wrap">
+          <ul id="document-rows" class="document-list"></ul>
+        </div>
+
+        <form id="document-form" class="card-form">
+          <label>Название
+            <input type="text" id="d-title" />
+          </label>
+          <label>Описание
+            <textarea id="d-comment" rows="4"></textarea>
+          </label>
+          <label>Имя файла
+            <input type="text" id="d-filename" readonly />
+          </label>
+          <label id="d-upload-wrap">Файл
+            <input type="file" id="d-file" />
+          </label>
+
+          <div class="btn-row">
+            <button type="button" id="doc-btn-download">Скачать</button>
+            <button type="button" id="doc-btn-edit">Изменить</button>
+            <button type="submit" id="doc-btn-save" disabled>Сохранить</button>
+            <button type="button" id="doc-btn-add">Добавить</button>
+            <button type="button" id="doc-btn-delete">Удалить</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

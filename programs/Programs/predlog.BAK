@@ -1,0 +1,129 @@
+#DEFINE SP '          '
+#DEFINE CR CHR(13)
+#DEFINE CRE CHR(13)+SP
+
+
+ DO predlog WITH 2150, .F.
+* DO predlog WITH 85, .F.
+* DO predlog WITH 90, .F.
+
+*----------------------------------------------------------------------------------
+*	Подрограмма запроса и вывода 1-го листа акта
+*----------------------------------------------------------------------------------
+
+PROCEDURE predlog
+PARAMETERS Num_zakluh, prnStatus
+*? messagebox(str(Num_zakluh))
+
+LOCAL ar[6,3],txt1,txt2,txt3,txt4,txt5,txt6,txt7,countcr,txcl,txcr
+
+	IF !USED("zakluh")
+		USE zakluh IN 0
+	ENDIF  
+
+	IF !USED("type_cr")
+		USE type_cr IN 0
+	ENDIF  
+
+	IF !USED("prikaz")
+		USE prikaz IN 0
+	ENDIF  
+
+	IF !USED("client")
+		USE client IN 0
+	ENDIF  
+
+	IF !USED("crane")
+		USE crane IN 0
+	ENDIF  
+	IF !USED("firma")
+		USE firma IN 0
+	ENDIF  
+
+*txt1='Руководителю межреги-'+cr+'онального территориального управления Ростехнадзора по Северо-Западному федеральному округу     '
+txt1='Заместителю руководителя'+cr+'Северо-Западного'+cr+'управления Ростехнадзора'+cr+'Сорокину А.Н.'
+txt2='ПРЕДЛОЖЕНИЕ'
+txt3='Рассмотрев представленные 11111 документы по результатам экспертизы промышленной безопасности опасного(-ых) производственного(-ых) объекта(-ов) 22222следует отметить, что:'
+txt4='    заключение экспертизы оформлено согласно НТД;'+cr+;
+	'    экспертиза проведена в соответствии с условиями выданной '+;
+	'Федеральной службой по технологическому надзору лицензии № 22222 от 11111;'+cr+;
+	'    эксперты, выполнявшие работу, прошли аттестацию в установленном порядке;'+cr+;
+	'    экспертиза проведена в соответствии с требованиями, предъявляемыми к проведению экспертизы промышленной безопасности;'+cr+;
+	'    при проведении экспертизы промышленной безопасности использовались только действующие НТД, методики и документы, согласованные с органами Ростехнадзора;'+cr+;
+	'    при проведении экспертизы использовалось только допущенное для таких работ контрольное, испытательное и диагностическое оборудование.'+cr+cr+;
+	'    Учитывая содержание представленных документов, считаю возможным утвердить заключение экспертизы промышленной безопасности опасного(-ых) производственного(-ых) объекта(-ов).'
+txt5='Государственный инспектор'
+txt6='Рассмотрев представленные 11111 документы по результатам экспертизы промышленной безопасности опасного(-ых) производственного(-ых) объекта(-ов) 22222считаю, что работа выполнена в соответствии с действующими НТД и в полном объеме.'+cre+;
+	'Представленное Заключение экспертизы может быть утверждено.'
+txt7='И.о. начальника отдела'
+txt8='11111'
+
+* Рег крана
+ar[1,1] = regnotreg(LOOKUP(zakluh.crane1,Num_zakluh,zakluh.Num_zak,'num_zak'))
+ar[2,1] = regnotreg(LOOKUP(zakluh.crane2,Num_zakluh,zakluh.Num_zak,'num_zak'))
+ar[3,1] = regnotreg(LOOKUP(zakluh.crane3,Num_zakluh,zakluh.Num_zak,'num_zak'))
+ar[4,1] = regnotreg(LOOKUP(zakluh.crane4,Num_zakluh,zakluh.Num_zak,'num_zak'))
+ar[5,1] = regnotreg(LOOKUP(zakluh.crane5,Num_zakluh,zakluh.Num_zak,'num_zak'))
+ar[6,1] = regnotreg(LOOKUP(zakluh.crane6,Num_zakluh,zakluh.Num_zak,'num_zak'))
+
+seek Num_zakluh in 'zakluh' order tag num_zak
+seek zakluh.num_prikaz in 'prikaz' order tag num_prikaz
+seek prikaz.num_client in 'client' order tag nom_client
+
+countcr=IIF(zakluh.cr1,1,0)+IIF(zakluh.cr2,1,0)+IIF(zakluh.cr3,1,0)+IIF(zakluh.cr4,1,0)+IIF(zakluh.cr5,1,0)+IIF(zakluh.cr6,1,0)
+txcl=alltrim(client.client)
+
+&&IIF(countcr>1,'№№ ',' № ')+;
+txcr=''
+txcr=IIF(zakluh.cr1,ar[1,1]+', ','')+;
+	IIF(zakluh.cr2,ar[2,1]+', ','')+;
+	IIF(zakluh.cr3,ar[3,1]+', ','')+;
+	IIF(zakluh.cr4,ar[4,1]+', ','')+;
+	IIF(zakluh.cr5,ar[5,1]+', ','')+;
+	IIF(zakluh.cr6,ar[6,1]+', ','')
+
+txt1=STRTRAN(txt1,'11111',firma.nah_ggth1)
+txt3=sp+txt3
+txt3=STRTRAN(txt3,'11111',txcl)
+txt3=STRTRAN(txt3,'22222',txcr)	
+txt4=STRTRAN(txt4,'22222',alltrim(firma.num_licenz))
+txt4=STRTRAN(txt4,'11111',alltrim(dtoc(firma.data_vyd_l)))
+txt6=STRTRAN(txt6,'11111',txcl)
+txt6=STRTRAN(txt6,'22222',txcr)
+txt8=STRTRAN(txt8,'11111',alltrim(firma.nah_otd))
+
+CREATE CURSOR rep ;
+   (tx1 M,;
+   tx2 m,;
+   tx3 m,;
+   tx4 m,;
+   tx5 m,;
+   tx6 m,;
+   tx7 m,;
+   tx8 m)
+appen blank in rep
+
+replace tx1 with txt1,;
+	tx2 with txt2,;
+	tx3 with txt3,;
+	tx4 with txt4,;
+	tx5 with txt5,;
+	tx6 with txt6,;
+	tx7 with txt7,;
+	tx8 with txt8;
+	in 'rep'
+
+select 'rep'
+
+ IF prnStatus = .T.
+  REPORT FORM predlog TO PRINTER NOCONSOLE
+ ELSE
+  REPORT FORM predlog PREVIEW
+*  REPORT FORM predlog TO PRINTER PROMPT NOCONSOLE
+ ENDIF
+ 
+ RETURN .T.
+ 
+ 
+
+

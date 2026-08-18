@@ -1,0 +1,970 @@
+
+**********15.01.2016 14:58:55***********
+Номер ошибки: 1753
+Описание ошибки: Cannot load 32-bit DLL fileoff.dll.
+Локализация ошибки:
+	оператор: DECLARE STRING micon 		IN 'fileoff.dll' STRING
+	номер строки: 59
+	имя программы: SET
+	имя файла: D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\SET.FXP
+*******************************
+**********15.01.2016 14:59:00***********
+Номер ошибки: 1753
+Описание ошибки: Cannot load 32-bit DLL fileoff.dll.
+Локализация ошибки:
+	оператор: DECLARE integer runshell 	IN 'fileoff.dll' STRING
+	номер строки: 60
+	имя программы: SET
+	имя файла: D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\SET.FXP
+*******************************
+**********15.01.2016 14:59:00***********
+Номер ошибки: 1753
+Описание ошибки: Cannot load 32-bit DLL fileoff.dll.
+Локализация ошибки:
+	оператор: DECLARE STRING oldfilename 	IN 'fileoff.dll'
+	номер строки: 61
+	имя программы: SET
+	имя файла: D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\SET.FXP
+*******************************
+**********15.01.2016 14:59:01***********
+Номер ошибки: 1753
+Описание ошибки: Cannot load 32-bit DLL fileoff.dll.
+Локализация ошибки:
+	оператор: DECLARE STRING filecpy  	IN 'fileoff.dll' STRING,STRING
+	номер строки: 62
+	имя программы: SET
+	имя файла: D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\SET.FXP
+*******************************
+**********15.01.2016 14:59:01***********
+Номер ошибки: 1753
+Описание ошибки: Cannot load 32-bit DLL fileoff.dll.
+Локализация ошибки:
+	оператор: DECLARE integer CopyDir		IN 'fileoff.dll' STRING,STRING
+	номер строки: 63
+	имя программы: SET
+	имя файла: D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\SET.FXP
+*******************************
+**********15.01.2016 14:59:02***********
+Номер ошибки: 1753
+Описание ошибки: Cannot load 32-bit DLL fileoff.dll.
+Локализация ошибки:
+	оператор: DECLARE integer DelDir		IN 'fileoff.dll' STRING
+	номер строки: 64
+	имя программы: SET
+	имя файла: D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\SET.FXP
+*******************************
+**********15.01.2016 14:59:02***********
+Номер ошибки: 1753
+Описание ошибки: Cannot load 32-bit DLL fileoff.dll.
+Локализация ошибки:
+	оператор: DECLARE STRING getdocumpath IN 'fileoff.dll'
+	номер строки: 65
+	имя программы: SET
+	имя файла: D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\SET.FXP
+*******************************
+**********15.01.2016 14:59:02***********
+Номер ошибки: 31
+Описание ошибки: Invalid subscript reference.
+Локализация ошибки:
+	оператор: CD getdocumpath()
+	номер строки: 69
+	имя программы: SET
+	имя файла: D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\SET.FXP
+*******************************
+**********01/15/16 03:20:26 PM***********
+Номер ошибки: 1426
+Описание ошибки: OLE error code 0x8002801d: Library not registered.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FOXREF.SETPROJECT
+	имя файла: Open Window                                                                                         
+*******************************
+**********01/15/16 03:20:28 PM***********
+Номер ошибки: 1426
+Описание ошибки: OLE error code 0x8002801d: Library not registered.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:28 PM***********
+Номер ошибки: 1943
+Описание ошибки: Member PROJECTS does not evaluate to an object.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:30 PM***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:31 PM***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:34 PM***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:35 PM***********
+Номер ошибки: 107
+Описание ошибки: Operator/operand type mismatch.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:35 PM***********
+Номер ошибки: 96
+Описание ошибки: Nesting error.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:35 PM***********
+Номер ошибки: 1426
+Описание ошибки: OLE error code 0x8002801d: Library not registered.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.INIT
+	имя файла: PROCEDURE FRMFOXREFFIND.INIT 
+*******************************
+**********01/15/16 03:20:36 PM***********
+Номер ошибки: 1426
+Описание ошибки: OLE error code 0x8002801d: Library not registered.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:36 PM***********
+Номер ошибки: 1943
+Описание ошибки: Member PROJECTS does not evaluate to an object.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:36 PM***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:36 PM***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:36 PM***********
+Номер ошибки: 107
+Описание ошибки: Operator/operand type mismatch.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:37 PM***********
+Номер ошибки: 96
+Описание ошибки: Nesting error.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:40 PM***********
+Номер ошибки: 1426
+Описание ошибки: OLE error code 0x8002801d: Library not registered.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:42 PM***********
+Номер ошибки: 1943
+Описание ошибки: Member PROJECTS does not evaluate to an object.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:42 PM***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:43 PM***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:43 PM***********
+Номер ошибки: 107
+Описание ошибки: Operator/operand type mismatch.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********01/15/16 03:20:43 PM***********
+Номер ошибки: 96
+Описание ошибки: Nesting error.
+Локализация ошибки:
+	оператор: ...
+	номер строки: 0
+	имя программы: FRMFOXREFFIND.LOADSCOPE
+	имя файла: PROCEDURE FRMFOXREFFIND.LOADSCOPE 
+*******************************
+**********15.01.2016 15:25:51***********
+Номер ошибки: 36
+Описание ошибки: Command contains unrecognized phrase/keyword.
+Локализация ошибки:
+	оператор: UPDATE fileoff!const SET filedir = lower(p)+'\fileoff') WHERE .T.
+	номер строки: 55
+	имя программы: SET
+	имя файла: D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\SET.FXP
+*******************************
+**********15.01.2016 15:32:05***********
+Номер ошибки: 36
+Описание ошибки: Command contains unrecognized phrase/keyword.
+Локализация ошибки:
+	оператор: UPDATE fileoff!const SET filedir = lower(p)+'\fileoff') WHERE .T.
+	номер строки: 0
+	имя программы: 
+	имя файла: 
+*******************************
+**********15.01.2016 15:33:35***********
+Номер ошибки: 1230
+Описание ошибки: Too many arguments.
+Локализация ошибки:
+	оператор: UPDATE fileoff!const SET filedir = lower(p)+'\fileoff') WHERE .T.
+	номер строки: 0
+	имя программы: 
+	имя файла: 
+*******************************
+**********15.01.2016 16:00:32***********
+Номер ошибки: 1929
+Описание ошибки: THISFORM can only be used within a method.
+Локализация ошибки:
+	оператор: SELECT f.name,f.numfil,f.comment,f.filename,f.fulder FROM fileoff!filelist f where	(f.numcra = (ThisForm.lxcr.value))and (iif(empty(st1),.t.,at(lower(st1),lower(f.name))<>0) and iif(empty(st2),.t.,at(lower(st2),lower(f.comment))<>0)) ORDER BY 1 ASC INTO ARRAY this.ar
+	номер строки: 10
+	имя программы: TEMP
+	имя файла: D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\TEMP.FXP
+*******************************
+**********15.01.2016 16:01:08***********
+Номер ошибки: 36
+Описание ошибки: Command contains unrecognized phrase/keyword.
+Локализация ошибки:
+	оператор: SELECT f.name,f.numfil,f.comment,f.filename,f.fulder FROM fileoff!filelist f where	(f.numcra = (2))and (iif(empty(st1),.t.,at(lower(st1),lower(f.name))<>0) and iif(empty(st2),.t.,at(lower(st2),lower(f.comment))<>0)) ORDER BY 1 ASC cursor qwqw
+	номер строки: 9
+	имя программы: TEMP
+	имя файла: D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\TEMP.FXP
+*******************************
+**********15.01.2016 16:16:20***********
+Номер ошибки: 36
+Описание ошибки: Command contains unrecognized phrase/keyword.
+Локализация ошибки:
+	оператор: 
+	номер строки: 0
+	имя программы: 
+	имя файла: 
+*******************************
+**********15.01.2016 16:18:40***********
+Номер ошибки: 110
+Описание ошибки: File must be opened exclusively.
+Локализация ошибки:
+	оператор: 
+	номер строки: 0
+	имя программы: 
+	имя файла: 
+*******************************
+**********15.01.2016 16:27:55***********
+Номер ошибки: 1806
+Описание ошибки: SQL: Column 'COLUMN10' is not found.
+Локализация ошибки:
+	оператор: SELECT Base.nomin, Base.numbase, Base.type, Base.real, Base.case, Base.count, Base.seat, Base.descr, Base.column10 FROM radiob!base INTO CURSOR reqcrdocs
+	номер строки: 17
+	имя программы: MY_FORM1.LXCR.REQUERY
+	имя файла: 00000303.JPG   
+*******************************
+**********15.01.2016 16:27:56***********
+Номер ошибки: 1
+Описание ошибки: File 'reqcrdocs.dbf' does not exist.
+Локализация ошибки:
+	оператор: This.RowSource="SELECT reqcrdocs.* from reqcrdocs INTO CURSOR crcrdocs"
+	номер строки: 2
+	имя программы: MY_FORM1.LXCR.INIT
+	имя файла: 00000303.JPG   
+*******************************
+**********15.01.2016 16:28:06***********
+Номер ошибки: 1806
+Описание ошибки: SQL: Column 'COLUMN10' is not found.
+Локализация ошибки:
+	оператор: SELECT Base.nomin, Base.numbase, Base.type, Base.real, Base.case, Base.count, Base.seat, Base.descr, Base.column10 FROM radiob!base INTO CURSOR reqcrdocs
+	номер строки: 17
+	имя программы: MY_FORM1.LXCR.REQUERY
+	имя файла: 00000303.JPG   
+*******************************
+**********15.01.2016 16:28:08***********
+Номер ошибки: 1
+Описание ошибки: File 'reqcrdocs.dbf' does not exist.
+Локализация ошибки:
+	оператор: This.RowSource="SELECT reqcrdocs.* from reqcrdocs INTO CURSOR crcrdocs"
+	номер строки: 2
+	имя программы: MY_FORM1.LXCR.INIT
+	имя файла: 00000303.JPG   
+*******************************
+**********15.01.2016 16:28:22***********
+Номер ошибки: 1806
+Описание ошибки: SQL: Column 'COLUMN10' is not found.
+Локализация ошибки:
+	оператор: SELECT Base.nomin, Base.numbase, Base.type, Base.real, Base.case, Base.count, Base.seat, Base.descr, Base.column10 FROM radiob!base INTO CURSOR reqcrdocs
+	номер строки: 17
+	имя программы: MY_FORM1.LXCR.REQUERY
+	имя файла: 00000303.JPG   
+*******************************
+**********15.01.2016 16:28:28***********
+Номер ошибки: 1
+Описание ошибки: File 'reqcrdocs.dbf' does not exist.
+Локализация ошибки:
+	оператор: This.RowSource="SELECT reqcrdocs.* from reqcrdocs INTO CURSOR crcrdocs"
+	номер строки: 2
+	имя программы: MY_FORM1.LXCR.INIT
+	имя файла: 00000303.JPG   
+*******************************
+**********15.01.2016 16:34:58***********
+Номер ошибки: 1806
+Описание ошибки: SQL: Column 'NUM_REG' is not found.
+Локализация ошибки:
+	оператор: SELECT Base.nomin, Base.numbase, Base.type, Base.real, Base.case, Base.count, Base.seat, Base.descr FROM radiob!base b where  (iif(empty(st1),.t.,at(lower(st1),lower(c.num_reg))<>0) or iif(empty(st1),.t.,at(lower(st1),lower(cl.client))<>0) or iif(empty(st1),.t.,at(lower(st1),lower(cl.client_k))<>0)) INTO CURSOR reqcrdocs
+	номер строки: 20
+	имя программы: MY_FORM1.LXCR.REQUERY
+	имя файла: 00000303.JPG   
+*******************************
+**********15.01.2016 16:35:00***********
+Номер ошибки: 1
+Описание ошибки: File 'reqcrdocs.dbf' does not exist.
+Локализация ошибки:
+	оператор: This.RowSource="SELECT reqcrdocs.* from reqcrdocs INTO CURSOR crcrdocs"
+	номер строки: 2
+	имя программы: MY_FORM1.LXCR.INIT
+	имя файла: 00000303.JPG   
+*******************************
+**********15.01.2016 17:05:53***********
+Номер ошибки: 1
+Описание ошибки: File 'allenbase.prg' does not exist.
+Локализация ошибки:
+	оператор: allenbase(.F.)
+	номер строки: 33
+	имя программы: MY_FORM1.ALL_ENABLED
+	имя файла: PROCEDURE MY_FORM1.ALL_ENABLED D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\FORMS\DOCS.SCT
+*******************************
+**********15.01.2016 17:06:09***********
+Номер ошибки: 1
+Описание ошибки: File 'allenbase.prg' does not exist.
+Локализация ошибки:
+	оператор: allenbase(.F.)
+	номер строки: 33
+	имя программы: MY_FORM1.ALL_ENABLED
+	имя файла: PROCEDURE MY_FORM1.ALL_ENABLED D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\FORMS\DOCS.SCT
+*******************************
+**********15.01.2016 05:38:35 PM***********
+Номер ошибки: 13
+Описание ошибки: Псевдоним 'PRIKAZ' не найден.
+Локализация ошибки:
+	оператор: Таблица Foxcode не найдена, имеет неправильную версию или несовместима.
+	номер строки: 4
+	имя программы: FORM1.COMBO1.INIT
+	имя файла: PROCEDURE FORM1.COMBO1.INIT D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\FORMS\NEW_PRIKAZ.SCT
+*******************************
+**********15.01.2016 05:38:39 PM***********
+Номер ошибки: 13
+Описание ошибки: Псевдоним 'PRIKAZ' не найден.
+Локализация ошибки:
+	оператор: Таблица Foxcode не найдена, имеет неправильную версию или несовместима.
+	номер строки: 3
+	имя программы: FORM1.COMBO2.INIT
+	имя файла: PROCEDURE FORM1.COMBO2.INIT D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\FORMS\NEW_PRIKAZ.SCT
+*******************************
+**********15.01.2016 05:38:40 PM***********
+Номер ошибки: 13
+Описание ошибки: Псевдоним 'PRIKAZ' не найден.
+Локализация ошибки:
+	оператор: Таблица Foxcode не найдена, имеет неправильную версию или несовместима.
+	номер строки: 3
+	имя программы: FORM1.COMBO3.INIT
+	имя файла: PROCEDURE FORM1.COMBO3.INIT D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\FORMS\NEW_PRIKAZ.SCT
+*******************************
+**********15.01.2016 05:38:40 PM***********
+Номер ошибки: 13
+Описание ошибки: Псевдоним 'PRIKAZ' не найден.
+Локализация ошибки:
+	оператор: Таблица Foxcode не найдена, имеет неправильную версию или несовместима.
+	номер строки: 3
+	имя программы: FORM1.COMBO4.INIT
+	имя файла: PROCEDURE FORM1.COMBO4.INIT D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\FORMS\NEW_PRIKAZ.SCT
+*******************************
+**********15.01.2016 05:38:40 PM***********
+Номер ошибки: 13
+Описание ошибки: Псевдоним 'PRIKAZ' не найден.
+Локализация ошибки:
+	оператор: Таблица Foxcode не найдена, имеет неправильную версию или несовместима.
+	номер строки: 3
+	имя программы: FORM1.COMBO5.INIT
+	имя файла: PROCEDURE FORM1.COMBO5.INIT D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\FORMS\NEW_PRIKAZ.SCT
+*******************************
+**********15.01.2016 05:38:41 PM***********
+Номер ошибки: 13
+Описание ошибки: Псевдоним 'PRIKAZ' не найден.
+Локализация ошибки:
+	оператор: Таблица Foxcode не найдена, имеет неправильную версию или несовместима.
+	номер строки: 3
+	имя программы: FORM1.COMBO6.INIT
+	имя файла: PROCEDURE FORM1.COMBO6.INIT D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\FORMS\NEW_PRIKAZ.SCT
+*******************************
+**********15.01.2016 05:38:41 PM***********
+Номер ошибки: 13
+Описание ошибки: Псевдоним 'PRIKAZ' не найден.
+Локализация ошибки:
+	оператор: Таблица Foxcode не найдена, имеет неправильную версию или несовместима.
+	номер строки: 1
+	имя программы: FORM1.INIT
+	имя файла: PROCEDURE FORM1.INIT D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\FORMS\NEW_PRIKAZ.SCT
+*******************************
+**********15.01.2016 05:38:47 PM***********
+Номер ошибки: 13
+Описание ошибки: Псевдоним не найден.
+Локализация ошибки:
+	оператор: Таблица Foxcode не найдена, имеет неправильную версию или несовместима.
+	номер строки: 1
+	имя программы: FORM1.COMMAND1.CLICK
+	имя файла: PROCEDURE FORM1.COMMAND1.CLICK D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\FORMS\NEW_PRIKAZ.SCT
+*******************************
+**********15.01.2016 22:19:35***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=LOWER(st)
+	номер строки: 61
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:41***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'_','')
+	номер строки: 62
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:42***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'/','')
+	номер строки: 63
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:42***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'\','')
+	номер строки: 64
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:43***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'(','')
+	номер строки: 65
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:43***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,')','')
+	номер строки: 66
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:44***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'-','')
+	номер строки: 67
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:44***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'+','')
+	номер строки: 68
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:45***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'*','')
+	номер строки: 69
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:46***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'"','')
+	номер строки: 70
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:46***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,"'",'')
+	номер строки: 71
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:46***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,' ','')
+	номер строки: 72
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:46***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=LOWER(st)
+	номер строки: 61
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:19:46***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'_','')
+	номер строки: 62
+**********15.01.2016 22:26:51***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=LOWER(st)
+	номер строки: 63
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:26:53***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'_','')
+	номер строки: 64
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:26:53***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'/','')
+	номер строки: 65
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:26:54***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'\','')
+	номер строки: 66
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:26:54***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'(','')
+	номер строки: 67
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:26:55***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,')','')
+	номер строки: 68
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:26:55***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'-','')
+	номер строки: 69
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:26:55***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'+','')
+	номер строки: 70
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:26:55***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'*','')
+	номер строки: 71
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:26:55***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'"','')
+	номер строки: 72
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:26:55***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,"'",'')
+	номер строки: 73
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:26:55***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,' ','')
+	номер строки: 74
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:26:56***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=LOWER(st)
+	номер строки: 63
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:27:37***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=LOWER(st)
+	номер строки: 63
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:27:42***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'_','')
+	номер строки: 64
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:27:42***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'/','')
+	номер строки: 65
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:27:43***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'\','')
+	номер строки: 66
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:27:43***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'(','')
+	номер строки: 67
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:27:44***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,')','')
+	номер строки: 68
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:27:44***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'-','')
+	номер строки: 69
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:27:44***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'+','')
+	номер строки: 70
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:27:45***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'*','')
+	номер строки: 71
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:27:45***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'"','')
+	номер строки: 72
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:27:45***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,"'",'')
+	номер строки: 73
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:27:46***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,' ','')
+	номер строки: 74
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:28:33***********
+Номер ошибки: 10
+Описание ошибки: Syntax error.
+Локализация ошибки:
+	оператор: case 'N'
+	номер строки: 62
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:28:40***********
+Номер ошибки: 10
+Описание ошибки: Syntax error.
+Локализация ошибки:
+	оператор: case 'C'
+	номер строки: 64
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:28:40***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=LOWER(st)
+	номер строки: 69
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:28:42***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'_','')
+	номер строки: 70
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:28:42***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'/','')
+	номер строки: 71
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:28:43***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'\','')
+	номер строки: 72
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:28:43***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'(','')
+	номер строки: 73
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:28:43***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,')','')
+	номер строки: 74
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:28:43***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'-','')
+	номер строки: 75
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:28:43***********
+Номер ошибки: 11
+Описание ошибки: Function argument value, type, or count is invalid.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'+','')
+	номер строки: 76
+	имя программы: NORMST
+	имя файла: PROCEDURE NORMST D:\DOCUM\2015-ODI\PROGRAMS\RADIOB\PROGRAMS\PROGRAMS\MAIN_LIB_001.FXP
+*******************************
+**********15.01.2016 22:33:24***********
+Номер ошибки: 1718
+Описание ошибки: File d:\docum\2015-odi\programs\radiob\programs\menus\menu.mnx is read-only.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'*','')
+	номер строки: 0
+	имя программы: 
+	имя файла: 
+*******************************
+**********15.01.2016 22:33:37***********
+Номер ошибки: 1718
+Описание ошибки: File d:\docum\2015-odi\programs\radiob\programs\menus\menu.mnx is read-only.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'*','')
+	номер строки: 0
+	имя программы: 
+	имя файла: 
+*******************************
+**********15.01.2016 22:34:00***********
+Номер ошибки: 1718
+Описание ошибки: File d:\docum\2015-odi\programs\radiob\programs\menus\menu.mnx is read-only.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'*','')
+	номер строки: 0
+	имя программы: 
+	имя файла: 
+*******************************
+**********15.01.2016 22:36:18***********
+Номер ошибки: 1718
+Описание ошибки: File d:\docum\2015-odi\programs\radiob\programs\menus\menu.mnx is read-only.
+Локализация ошибки:
+	оператор: st=STRTRAN(st,'*','')
+	номер строки: 0
+	имя программы: 
+	имя файла: 
+*******************************
+**********17.01.2016 22:42:23***********
+Номер ошибки: 1771
+Описание ошибки: A member object with this name already exists.
+Локализация ошибки:
+	оператор: 
+	номер строки: 0
+	имя программы: 
+	имя файла: 
+*******************************

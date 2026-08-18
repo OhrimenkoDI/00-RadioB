@@ -1,0 +1,684 @@
+*Ольга Охрименко (12:15) :
+*5. Кран мостовой г/п 15,00/3,00 т; рег. № 69562; место установки - цех № 213 ПК "ТАГ" Филиала ОАО "Силовые машины" "ЛМЗ" в СПб, вид выполняемых работ г/п краном - погрузо-разгрузочные.
+
+*Ольга Охрименко (12:15) :
+*6. Экспертиза проведена на месте установки крана рег.№69562 цех № 213 ПК "ТАГ" Филиала ОАО "Силовые машины" "ЛМЗ" в СПб, по адресу: Ленинградская обл., Всеволожский район, пос. Новодевяткино.
+
+
+
+
+DO zakl WITH 4604,.F.,.F.
+
+*----------------------------------------------------------------------------------
+*	Подрограмма запроса и вывода 1-го листа акта
+*----------------------------------------------------------------------------------
+
+PROCEDURE zakl
+PARAMETERS Num_zakluh, prnStatus, uderg, st11
+
+*MESSAGEBOX(Num_zakluh)
+
+
+LOCAL i,p11[6],p9[30],p6[30],ar[6,52],i,tipcran,lic,h1txt,t2txt,h3txt,spisrd[6]
+
+h1txt=''
+t2txt=''
+h3txt=''
+
+ch=chr(13)+chr(10)
+
+	IF !USED("zakluh")
+		USE zakluh IN 0
+	ENDIF  
+
+	IF !USED("type_cr")
+		USE type_cr IN 0
+	ENDIF  
+
+	IF !USED("prikaz")
+		USE prikaz IN 0
+	ENDIF  
+
+	IF !USED("chlen")
+		USE chlen IN 0
+	ENDIF  
+
+	IF !USED("crane")
+		USE crane IN 0
+	ENDIF  
+	
+	IF !USED("Obsled")
+		USE Obsled IN 0
+	ENDIF  
+
+	IF !USED("doczak")
+		USE doczak IN 0
+	ENDIF  
+	
+	
+* номера экспертов
+ar[1,1] = LOOKUP(prikaz.main_chlen,LOOKUP(zakluh.num_prikaz,Num_zakluh,zakluh.Num_zak,'num_zak'),prikaz.num_prikaz,'num_prikaz')
+ar[2,1] = LOOKUP(prikaz.chlen_1,LOOKUP(zakluh.num_prikaz,Num_zakluh,zakluh.Num_zak,'num_zak'),prikaz.num_prikaz,'num_prikaz')
+ar[3,1] = LOOKUP(prikaz.chlen_2,LOOKUP(zakluh.num_prikaz,Num_zakluh,zakluh.Num_zak,'num_zak'),prikaz.num_prikaz,'num_prikaz')
+ar[4,1] = LOOKUP(prikaz.chlen_3,LOOKUP(zakluh.num_prikaz,Num_zakluh,zakluh.Num_zak,'num_zak'),prikaz.num_prikaz,'num_prikaz')
+ar[5,1] = LOOKUP(prikaz.chlen_4,LOOKUP(zakluh.num_prikaz,Num_zakluh,zakluh.Num_zak,'num_zak'),prikaz.num_prikaz,'num_prikaz')
+
+* Уровень экспертов
+ar[1,2] = LOOKUP(prikaz.main_uroven,LOOKUP(zakluh.num_prikaz,Num_zakluh,zakluh.Num_zak,'num_zak'),prikaz.num_prikaz,'num_prikaz')
+ar[2,2] = LOOKUP(prikaz.uroven_1,LOOKUP(zakluh.num_prikaz,Num_zakluh,zakluh.Num_zak,'num_zak'),prikaz.num_prikaz,'num_prikaz')
+ar[3,2] = LOOKUP(prikaz.uroven_2,LOOKUP(zakluh.num_prikaz,Num_zakluh,zakluh.Num_zak,'num_zak'),prikaz.num_prikaz,'num_prikaz')
+ar[4,2] = LOOKUP(prikaz.uroven_3,LOOKUP(zakluh.num_prikaz,Num_zakluh,zakluh.Num_zak,'num_zak'),prikaz.num_prikaz,'num_prikaz')
+ar[5,2] = LOOKUP(prikaz.uroven_4,LOOKUP(zakluh.num_prikaz,Num_zakluh,zakluh.Num_zak,'num_zak'),prikaz.num_prikaz,'num_prikaz')
+
+*? rs()
+
+* Имя экспертов
+ar[1,3] = LOOKUP(chlen.fio,ar[1,1],chlen.num_chlen,'num_chlen')
+ar[2,3] = LOOKUP(chlen.fio,ar[2,1],chlen.num_chlen,'num_chlen')
+ar[3,3] = LOOKUP(chlen.fio,ar[3,1],chlen.num_chlen,'num_chlen')
+ar[4,3] = LOOKUP(chlen.fio,ar[4,1],chlen.num_chlen,'num_chlen')
+ar[5,3] = LOOKUP(chlen.fio,ar[5,1],chlen.num_chlen,'num_chlen')
+
+* Имя экспертов
+ar[1,4] = LOOKUP(chlen.opisan,ar[1,1],chlen.num_chlen,'num_chlen')
+ar[2,4] = LOOKUP(chlen.opisan,ar[2,1],chlen.num_chlen,'num_chlen')
+ar[3,4] = LOOKUP(chlen.opisan,ar[3,1],chlen.num_chlen,'num_chlen')
+ar[4,4] = LOOKUP(chlen.opisan,ar[4,1],chlen.num_chlen,'num_chlen')
+ar[5,4] = LOOKUP(chlen.opisan,ar[5,1],chlen.num_chlen,'num_chlen')
+
+* ИТОГО
+ar[1,5] = '   '+alltrim(ar[1,3])+' - председатель комиссии, '	+STRTRAN(alltrim(ar[1,4]),'XXX',alltrim(str(ar[1,2]))+'-го уровня')
+ar[2,5] = '   '+alltrim(ar[2,3])+' - член комиссии, '			+STRTRAN(alltrim(ar[2,4]),'XXX',alltrim(str(ar[2,2]))+'-го уровня')
+ar[3,5] = '   '+alltrim(ar[3,3])+' - член комиссии, '			+STRTRAN(alltrim(ar[3,4]),'XXX',alltrim(str(ar[3,2]))+'-го уровня')
+ar[4,5] = '   '+alltrim(ar[4,3])+' - член комиссии, '			+STRTRAN(alltrim(ar[4,4]),'XXX',alltrim(str(ar[4,2]))+'-го уровня')
+ar[5,5] = '   '+alltrim(ar[5,3])+' - член комиссии, '			+STRTRAN(alltrim(ar[5,4]),'XXX',alltrim(str(ar[5,2]))+'-го уровня')
+
+* Рег крана
+ar[1,6] = alltrim(LOOKUP(zakluh.crane1,Num_zakluh,zakluh.Num_zak,'num_zak'))
+ar[2,6] = alltrim(LOOKUP(zakluh.crane2,Num_zakluh,zakluh.Num_zak,'num_zak'))
+ar[3,6] = alltrim(LOOKUP(zakluh.crane3,Num_zakluh,zakluh.Num_zak,'num_zak'))
+ar[4,6] = alltrim(LOOKUP(zakluh.crane4,Num_zakluh,zakluh.Num_zak,'num_zak'))
+ar[5,6] = alltrim(LOOKUP(zakluh.crane5,Num_zakluh,zakluh.Num_zak,'num_zak'))
+ar[6,6] = alltrim(LOOKUP(zakluh.crane6,Num_zakluh,zakluh.Num_zak,'num_zak'))
+
+* Наличие крана
+ar[1,12] = LOOKUP(zakluh.cr1,Num_zakluh,zakluh.Num_zak,'num_zak')
+ar[2,12] = LOOKUP(zakluh.cr2,Num_zakluh,zakluh.Num_zak,'num_zak')
+ar[3,12] = LOOKUP(zakluh.cr3,Num_zakluh,zakluh.Num_zak,'num_zak')
+ar[4,12] = LOOKUP(zakluh.cr4,Num_zakluh,zakluh.Num_zak,'num_zak')
+ar[5,12] = LOOKUP(zakluh.cr5,Num_zakluh,zakluh.Num_zak,'num_zak')
+ar[6,12] = LOOKUP(zakluh.cr6,Num_zakluh,zakluh.Num_zak,'num_zak')
+
+
+
+
+FOR i=1 to 6
+
+spisrd[i]=alltrim(LOOKUP(type_cr.spisrd, LOOKUP(crane.num_type_cr,ar[i,6],crane.num_reg,'num_reg'),type_cr.num_type_cr,'num_type_c'))
+
+p11[i]=alltrim(LOOKUP(type_cr.p11, LOOKUP(crane.num_type_cr,ar[i,6],crane.num_reg,'num_reg'),type_cr.num_type_cr,'num_type_c'))
+
+* Тип крана
+*ar[i,7] = alltrim7(LOOKUP(type_cr.type_cr,LOOKUP(crane.num_type_cr,ar[i,6],crane.num_reg,'num_reg'),type_cr.num_type_cr,'num_type_c'))+IIF(type_cr.num_type_cr<>17 and type_cr.num_type_cr<>18,' кран ','')
+ar[i,7] = alltrim(LOOKUP(type_cr.kranna, LOOKUP(crane.num_type_cr,ar[i,6],crane.num_reg,'num_reg'),type_cr.num_type_cr,'num_type_c'))
+
+* Зав. номер
+ar[i,8] = alltrim(LOOKUP(crane.num_zvd,ar[i,6],crane.num_reg,'num_reg'))
+
+* Инв. номер
+ar[i,13] = alltrim(LOOKUP(crane.num_inv,ar[i,6],crane.num_reg,'num_reg'))
+
+* Какого крана?
+ar[i,14] = alltrim(LOOKUP(type_cr.type_crk, LOOKUP(crane.num_type_cr,ar[i,6],crane.num_reg,'num_reg'),type_cr.num_type_cr,'num_type_c'))
+
+* изготовитель 
+ar[i,9] = alltrim(LOOKUP(crane.zavod_izg,ar[i,6],crane.num_reg,'num_reg'))
+
+* Год
+ar[i,10]= alltrim(str(LOOKUP(crane.god_izg,ar[i,6],crane.num_reg,'num_reg')))
+* ИТОГО
+
+*for i=1 to 6
+*  ar[i,6]=regnotreg(ar[i,6])
+*endfor
+
+ar[i,11] = '   '+UPPER(LEFT(ar[i,7],1)) + SUBSTR(ar[i,7],2)+;
+regnotreg(ar[i,6])+iif(at('зав',regnotreg(ar[i,6]))=0,', зав. № '+ar[i,8],'')+;
+IIF(not EMPTY(ar[i,13]),', инв. № '+ar[i,13],'')+;
+' ( изготовитель - '+ar[i,9]+', дата вып. '+IIF(ar[i,10]<>'0',ar[i,10]+'г.','нет данных')+ ', владелец - '
+ENDFOR
+
+
+**************** 3 страница
+tipcran=LOOKUP(type_cr.num_type_cr,LOOKUP(crane.num_type_cr,ar[1,6],crane.num_reg,'num_reg'),type_cr.num_type_cr,'num_type_c')
+FOR i=1 to 6
+	* Тип крана
+    ar[i,32] = alltrim(LOOKUP(type_cr.kranna, LOOKUP(crane.num_type_cr,ar[i,6],crane.num_reg,'num_reg'),type_cr.num_type_cr,'num_type_c'))
+	* Грузоподьемность крана
+	ar[i,33] = alltrim(str(LOOKUP(crane.gruz,ar[i,6],crane.num_reg,'num_reg'),5,2))
+	* Марка крана
+	ar[i,38] = alltrim(LOOKUP(crane.marka,ar[i,6],crane.num_reg,'num_reg'))
+	
+	
+	
+	* Грузоподьемность крана
+	gruz_g=LOOKUP(crane.gruz,  ar[i,6],crane.num_reg,'num_reg')
+	gruz_v=LOOKUP(crane.gruz_v,ar[i,6],crane.num_reg,'num_reg')
+	Sgruz_g=alltrim(str(gruz_g,6,2))
+	Sgruz_v=iif(empty(gruz_v),'','/'+alltrim(str(gruz_v,6,2)))
+ar[i,33] = Sgruz_g+Sgruz_v
+
+	
+	* установлен
+	ar[i,34] = alltrim(LOOKUP(crane.place,ar[i,6],crane.num_reg,'num_reg'))
+	* Предназначен
+		SELECT Obsled
+		SET FILTER TO Obsled.num_prikaz=Prikaz.num_prikaz
+	ar[i,35] = alltrim(LOOKUP(obsled.vid_rabot,ar[i,6],obsled.num_reg,'num_reg'))
+		SELECT Obsled
+		SET FILTER TO
+	* Итого
+	ar[i,36] = ar[i,32]+' г/п '+ar[i,33]+' т;';
+	+IIF(!EMPTY(ar[i,38]),' марка крана '+ar[i,38]+';','');
+	+regnotreg(ar[i,6])+IIF(!EMPTY(ar[i,34]),'; место установки - '+ar[i,34],'')+iif(!empty(ar[i,35]),'; вид работ - '+ar[i,35],'')+'.'
+
+*****************************************
+	
+	* Докум
+	ar[i,37] = 'Документация'+IIF(tipcran<>17 and tipcran<>18,' крана',' подъемника')+regnotreg(ar[i,6])+' находится в '+IIF(zakluh.edok1,'удовлетворительном','неудовлетворительном')+' состоянии.'
+ENDFOR
+**************** 3 страница
+
+
+***************** список заключений
+p6[1]=alltrim(LOOKUP(zakluh.p61,Num_zakluh,zakluh.Num_zak,'num_zak'))
+p6[2]=alltrim(LOOKUP(zakluh.p62,Num_zakluh,zakluh.Num_zak,'num_zak'))
+p6[3]=alltrim(LOOKUP(zakluh.p63,Num_zakluh,zakluh.Num_zak,'num_zak'))
+p6[4]=alltrim(LOOKUP(zakluh.p64,Num_zakluh,zakluh.Num_zak,'num_zak'))
+p6[5]=alltrim(LOOKUP(zakluh.p65,Num_zakluh,zakluh.Num_zak,'num_zak'))
+p6[6]=alltrim(LOOKUP(zakluh.p66,Num_zakluh,zakluh.Num_zak,'num_zak'))
+p6[7]=alltrim(LOOKUP(zakluh.p67,Num_zakluh,zakluh.Num_zak,'num_zak'))
+p6[8]=alltrim(LOOKUP(zakluh.p68,Num_zakluh,zakluh.Num_zak,'num_zak'))
+p6[9]=''
+p6[10]=''
+p6[11]=''
+p6[12]=''
+p6[13]=''
+p6[14]=''
+p6[15]=''
+p6[16]=''
+p6[17]=''
+p6[18]=''
+
+i=1
+j=0
+DO WHILE (i<=10)
+	if empty(p6[i])
+	    adel(p6,i)
+	    j=j+1
+	else
+		i=i+1
+	endif
+	if (j>9)
+		EXIT
+	endif
+ENDDO
+***************** список заключений
+
+***************** список приборов
+*IIF(zakluh.prik_vl,	'Лупа складная 10-ти кратного увеличения  ГОСТ 25706.'	,rs())	AS prik_vl,;
+*IIF(zakluh.spravk_r,'Металлическая линейка ГОСТ 427-75.'	,rs())	AS spravk_r,;
+*IIF(zakluh.vypisk_p,'Штангенциркуль зав.№ 8167 ГОСТ 19282-75.'	,rs())	AS vypisk_p,;
+*IIF(zakluh.act_isp,	'Нивелир 4Н-2КЛ зав.№ 01976.'	,rs())	AS act_isp,;
+*IIF(zakluh.rels_put,'Набор щупов.'	,rs())	AS rels_put,;
+*IIF(zakluh.niv_balok,'Фотоаппарат.'	,rs())	AS niv_balok,;
+*IIF(zakluh.tolmer,	'Толщиномер ультразвуковой Булат 1М, зав.№1608, свидетельство о поверке № 0020602, срок действия до 18.02.2010 г.;'+ch+;
+*                    'преобразователь П-112-10,0-6/2 А-01, зав.№484, свидетельство о поверке № 0020601, срок действия до 18.02.2010 г.'	,rs())	AS tolmer,;
+*IIF(zakluh.defskop,	'Дефектоскоп УД2-12 зав.№8270, дата поверки 18.02.09г.'	,rs())	AS defskop,;
+
+p9[1]=IIF(LOOKUP(zakluh.prik_vl,Num_zakluh,zakluh.Num_zak,'num_zak'),;
+	'Лупа складная 10-ти кратного увеличения  ГОСТ 25706.','')
+p9[2]=IIF(LOOKUP(zakluh.spravk_r,Num_zakluh,zakluh.Num_zak,'num_zak'),;
+	'Металлическая линейка ГОСТ 427-75.','')
+p9[3]=IIF(LOOKUP(zakluh.vypisk_p,Num_zakluh,zakluh.Num_zak,'num_zak'),;
+	'Штангенциркуль зав.№ 8167 ГОСТ 19282-75.','')
+p9[4]=IIF(LOOKUP(zakluh.act_isp,Num_zakluh,zakluh.Num_zak,'num_zak'),;
+	'Нивелир 4Н-2КЛ зав.№ 01976.','')
+p9[5]=IIF(LOOKUP(zakluh.rels_put,Num_zakluh,zakluh.Num_zak,'num_zak'),;
+	'Набор щупов.','')
+p9[6]=IIF(LOOKUP(zakluh.niv_balok,Num_zakluh,zakluh.Num_zak,'num_zak'),;
+	'Фотоаппарат.','')
+p9[7]=IIF(LOOKUP(zakluh.tolmer,Num_zakluh,zakluh.Num_zak,'num_zak'),;
+	'Толщиномер ультразвуковой Булат 1М, зав.№1608, свидетельство о поверке № 0020602, срок действия до 18.02.2010 г.;'+ch+;
+    'преобразователь П-112-10,0-6/2 А-01, зав.№484, свидетельство о поверке № 0020601, срок действия до 18.02.2010 г.','')
+p9[8]=IIF(LOOKUP(zakluh.defskop,Num_zakluh,zakluh.Num_zak,'num_zak'),;
+	'Дефектоскоп УД2-12 зав.№8270, дата поверки 18.02.09г.','')
+p9[9]=''
+
+i=1
+j=0
+DO WHILE (i<=20)
+	if empty(p9[i])
+	    adel(p9,i)
+	    j=j+1
+	else
+		i=i+1
+	endif
+	if (j>=20)
+		EXIT
+	endif
+ENDDO
+***************** список приборов
+
+
+SELECT ;
+client.client		AS	client,;
+zakazh.client		AS	clientzak,;
+prikaz.num_zak,;
+ zakluh.zakl1						AS zakl1,;
+ fzakl2(zakluh.zakl2)+'         '	AS zakl2,;
+ zakluh.zakl3						AS zakl3,;
+ IIF(zakluh.cr1,ar[1,11],rs())	AS crane1,;
+ IIF(zakluh.cr2,ar[2,11],rs())	AS crane2,;
+ IIF(zakluh.cr3,ar[3,11],rs())	AS crane3,;
+ IIF(zakluh.cr4,ar[4,11],rs())	AS crane4,;
+ IIF(zakluh.cr5,ar[5,11],rs())	AS crane5,;
+ IIF(zakluh.cr6,ar[6,11],rs())	AS crane6,;
+client.client		AS	k_client,;
+client.client_k		AS	k_client_k,;
+client.inn			AS	k_inn,;
+client.p_index		AS	k_p_index,;
+client.gorod		AS	k_gorod,;
+client.ulica_dom	AS	k_ulica_dom,;
+client.rasch_sch	AS	k_rasch_sch,;
+client.kor_sch		AS	k_kor_sch,;
+client.bik			AS	k_bik,;
+client.okpo			AS	k_okpo,;
+client.okonx		AS	k_okonx,;
+client.bank			AS	k_bank,; 
+client.li			AS	k_li,;
+client.reestr		AS	k_reestr,;
+client.strax		AS	k_strax,;
+zakazh.client		AS	zk_client,;
+zakazh.client_k		AS	zk_client_k,;
+zakazh.inn			AS	zk_inn,;
+zakazh.p_index		AS	zk_p_index,;
+zakazh.gorod		AS	zk_gorod,;
+zakazh.ulica_dom	AS	zk_ulica_dom,;
+zakazh.rasch_sch	AS	zk_rasch_sch,;
+zakazh.kor_sch		AS	zk_kor_sch,;
+zakazh.bik			AS	zk_bik,;
+zakazh.okpo			AS	zk_okpo,;
+zakazh.okonx		AS	zk_okonx,;
+zakazh.bank			AS	zk_bank,; 
+zakazh.li			AS	zk_li,;
+zakazh.reestr		AS	zk_reestr,;
+zakazh.strax		AS	zk_strax,;
+ zakluh.p31	as	p31,;
+ zakluh.p32	as	p32,;
+ zakluh.p4	as	p4,;
+ zakluh.p5	as	p5,;
+ zakluh.p6	as	p6,;
+ zakluh.p61	as	p61,;
+ Prikaz.prikaz,;
+ Prikaz.date_prikaz,;
+ f.gen,;
+ f.pol,;
+IIF(prikaz.dog_gp=2,;
+  'гарантийное письмо № '	+alltrim(prikaz.num_dog_gp)+' от '+righ('00'+ALLTRIM(str(day(prikaz.date_dog_gp))),2)+'.'+righ('00'+ALLTRIM(str(month(prikaz.date_dog_gp))),2)+'.'+ALLTRIM(str(year(prikaz.date_dog_gp)))+'г.',;
+  'договор № '				+alltrim(prikaz.num_dog_gp)+' от '+righ('00'+ALLTRIM(str(day(prikaz.date_dog_gp))),2)+'.'+righ('00'+ALLTRIM(str(month(prikaz.date_dog_gp))),2)+'.'+ALLTRIM(str(year(prikaz.date_dog_gp)))+'г.') AS dog_gp;
+FROM client!firma f,client!zakluh,client!prikaz,client!client,client!client zakazh;
+ WHERE	Num_zakluh = zakluh.num_zak and;
+ 		zakluh.num_prikaz = prikaz.num_prikaz and;
+ 		prikaz.num_client = client.nom_client and;
+ 		prikaz.num_zak = zakazh.nom_client;
+ INTO CURSOR zakl
+
+
+
+
+CREATE CURSOR za(h1 c(250), h2 c(250), h3 MM, per I DEFAULT 0)
+
+****************************************
+****************************************
+****************************************
+****************************************
+mclear()
+
+
+
+h1txt='1. Вводная часть'
+h2txt='1.1. Основанием для проведения экспертизы является'
+h3txt='- '+zakl.dog_gp
+*INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+*madd(h1txt,h2txt,h3txt)
+
+IF .t.
+kr='подъемника' 
+ENDIF
+
+IF zakl.num_zak =0 then
+    stz='владельцем '
+ELSE
+    stz='заказчиком обследования '
+ENDIF
+
+
+
+h3txt=h3txt+ch+ALLTRIM(IIF(AT('договор',zakl.dog_gp)>0,'между АОЗТ "ИНТЕХ" и организацией-'+stz,'организации-'+stz))+' '+ar[1,14]
+*INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+*madd(h1txt,h2txt,h3txt)
+
+IF EMPTY(st11)
+  IF zakl.num_zak =0 then
+    h3txt=h3txt+ch+ALLTRIM(zakl.client)
+  ELSE
+    h3txt=h3txt+ch+ALLTRIM(zakl.clientzak)
+  endif
+ELSE
+  h3txt=st11
+ENDIF
+
+INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+madd(h1txt,h2txt,h3txt)
+
+FOR i=1 TO 6 do
+  IF ar[i,12]=.T.
+	h3txt='- '+p11[i]
+	INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+	madd(h1txt,h2txt,h3txt)
+  ENDIF
+ENDFOR
+
+
+
+*h3txt='Экспертиза проведена в соответствии с '+;
+*'требованиями нормативных документов, приведенных в п. 8 '+;
+*'настоящего Заключения по Программе вы-полнения работ по '+;
+*'продлению сроков безопасной эксплуатации грузо-подъемного '+;
+*'крана стрелового типа??????????.'
+*INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+
+h2txt='1.2. Сведения об экспертной организации'
+h3txt=;
+'     Акционерное общество закрытого типа "ИНТЕХ" '+ch+'198188, г. Санкт-Петербург, а/я 13, тел/факс (812) 784-10-98;'
+INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+madd(h1txt,h2txt,h3txt)
+
+h3txt=;
+'     Лицензия Федеральной службы по экологическому, технологическому и атомному надзору на право проведения '+;
+'экспертизы промышленной безопасности № ДЭ-00-004689(П) от 25.12.2009 г. (проведение экспертизы '+;
+'проектной документации на разработку, строительство, расширение, реконструкцию, техническое перевооружение, '+;
+'консервацию и ликвидацию опасного производственного объекта; проведение экспертизы технических устройств, применяемых '+;
+'на опасном производственном объекте; проведение экспертизы зданий и сооружений на опасном производственном объекте; '+;
+'проведение экспертизы иных документов, связанных с эксплуатацией опасных производственных объектов).'
+*'     Лицензия Федеральной службы по технологическому надзору на право проведения '+;
+'экспертизы промышленной безопасности № ДЭ-00-004689(П) от 24.02.2005 г. (проведение экспертизы '+;
+'проектной документации на строительство, расширение, реконструкцию, техническое перевооружение, '+;
+'консервацию и ликвидацию опасного производственного объекта; технических устройств, применяемых '+;
+'на опасном производственном объекте; зданий и сооружений на опасном производственном объекте; '+;
+'иных документов, связанных с эксплуатацией опасных производственных объектов). Действительна по 24.02.2010 г.'
+
+
+
+
+
+
+INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+madd(h1txt,h2txt,h3txt)
+
+h3txt='     '+zakl.pol
+*h3txt=;
+*'     Полис страхования ответственности: Страховая группа "Спасские ворота", серия LQ17/0609/013595 № 1674073, срок действия до 14.06.2010 г.'
+INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+madd(h1txt,h2txt,h3txt)
+
+h3txt='     '+zakl.gen
+*h3txt=;
+*'     Генеральный директор Петров Олег Иванович аттестован Центральной аттестационной комиссией Ростехнадзора, в качестве руководителя организации, '+;
+*'осуществляющей экспертизу в области промышленной безопасности. Удостоверение № 78-020-006 от "17" октября 2006 г. Действительно до "17" октября 2009 г.'
+INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+madd(h1txt,h2txt,h3txt)
+
+*  "№ "+STRSPACE(zakl.prikaz)+"о т "+;
+  STRSPACE(DTOC(zakl.date_prikaz)) AS pri,;
+
+
+
+h2txt='1.3. Сведения об экспертах'
+h2txt=h2txt+' (приказ о назначении комиссии  по обследованию '
+h2txt=h2txt+ar[1,14]
+*h2txt=h2txt+' крана № '
+h2txt=h2txt+' № '
+h2txt=h2txt+ALLTRIM(zakl.prikaz)+' от '+ALLTRIM(DTOC(zakl.date_prikaz))+'г.)'
+
+FOR i=1 TO 5 do
+  IF ar[i,1]<>0
+	h3txt='     '+ALLTRIM(ar[i,5])
+	INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+	madd(h1txt,h2txt,h3txt)
+  ENDIF
+ENDFOR
+
+h2txt='1.4. Перечень объектов, на которые распространяется заключение экспертизы'
+FOR i=1 TO 6 do
+  IF ar[i,12]=.T.
+	h3txt='     '+ALLTRIM(ar[i,11])+alltrim(zakl.k_client)+').'
+	INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+	madd(h1txt,h2txt,h3txt)
+  ENDIF
+ENDFOR
+
+h1txt='2. Данные о заказчике'
+h2txt=''
+***************************************************************************************
+IF zakl.num_zak =0 then
+
+  h3txt='     '+alltrim(zakl.k_client)+ch+"ИНН "+zakl.k_inn
+  h3txt=h3txt+ch+"АДРЕС:  "+STR(zakl.k_p_index,6)+", "+alltrim(zakl.k_gorod)+", "+alltrim(zakl.k_ulica_dom)
+  h3txt=h3txt+ch+"Р/с "+zakl.k_rasch_sch+", К/с "+zakl.k_kor_sch+ch+alltrim(zakl.k_bank)+ch+"БИК "+zakl.k_bik
+
+ELSE
+
+  h3txt='     '+alltrim(zakl.zk_client)+ch+"ИНН "+zakl.zk_inn
+  h3txt=h3txt+ch+"АДРЕС:  "+STR(zakl.zk_p_index,6)+", "+alltrim(zakl.zk_gorod)+", "+alltrim(zakl.zk_ulica_dom)
+  h3txt=h3txt+ch+"Р/с "+zakl.zk_rasch_sch+", К/с "+zakl.zk_kor_sch+ch+alltrim(zakl.zk_bank)+ch+"БИК "+zakl.zk_bik
+
+
+ENDIF
+
+***************************************************************************************
+INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+madd(h1txt,h2txt,h3txt)
+
+*IF !empty(zakl.k_li)
+*	h3txt='     Лицензия на эксплуатацию подъемных сооружений '+alltrim(zakl.k_li)
+*	INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+*	madd(h1txt,h2txt,h3txt)
+*ENDIF
+
+*h3txt='     Договор страхования опасного производственного объекта '+alltrim(zakl.k_strax)
+*INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+*madd(h1txt,h2txt,h3txt)
+*h3txt='    '+zakl.k_reestr
+*INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+*madd(h1txt,h2txt,h3txt)
+
+h1txt='3. Перечень документов, рассмотренных в процессе экспертизы'
+h2txt='3.1. Документы, предоставленные заказчиком:'
+
+SELECT d.num_doc,d.text;
+ FROM client!doczak d ;
+ WHERE d.num_zak=Num_zakluh and d.kuda=31 ;
+ ORDER BY d.por ;
+ INTO CURSOR tlist
+
+SELECT "tlist"
+SCAN
+	h3txt='     - '+tlist.text
+	INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+	madd(h1txt,h2txt,h3txt)
+endscan
+*h3txt=zakl.p31
+*INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+*madd(h1txt,h2txt,h3txt)
+
+h2txt='3.2. Документы, полученные при проведении экспертизы:'
+h3txt='Результаты нивелировки главных балок.            (Для кранов мостового типа)'
+h3txt=zakl.p32
+
+SELECT d.num_doc,d.text;
+ FROM client!doczak d ;
+ WHERE d.num_zak=Num_zakluh and d.kuda=32 ;
+ ORDER BY d.por ;
+ INTO CURSOR tlist
+
+SELECT "tlist"
+SCAN
+	h3txt='     - '+tlist.text
+	INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+	madd(h1txt,h2txt,h3txt)
+endscan
+
+*INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+*madd(h1txt,h2txt,h3txt)
+
+h1txt='4. Цель экспертизы'
+h2txt=''
+h3txt='     '+zakl.p4
+INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+madd(h1txt,h2txt,h3txt)
+
+h1txt='5. Краткая характеристика и назначение объекта экспертизы'
+h2txt=''
+h3txt='     '+zakl.p5
+INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+madd(h1txt,h2txt,h3txt)
+
+h1txt='6. Место проведения экспертизы'
+h2txt=''
+h3txt='     '+zakl.p6
+INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+madd(h1txt,h2txt,h3txt)
+
+
+h1txt='7. Результаты экспертизы:'
+h2txt=''
+
+SELECT d.num_doc,d.text;
+ FROM client!doczak d ;
+ WHERE d.num_zak=Num_zakluh and d.kuda=7 ;
+ ORDER BY d.por ;
+ INTO CURSOR tlist
+
+i=1
+SELECT "tlist"
+SCAN
+	h3txt='     7.'+ALLTRIM(STR(i))+'. '+tlist.text
+	INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+	madd(h1txt,h2txt,h3txt)
+	i=i+1
+endscan
+
+
+h1txt='8. Заключение по результатам экспертизы'
+h2txt=''
+SELECT d.num_doc,d.text;
+ FROM client!doczak d ;
+ WHERE d.num_zak=Num_zakluh and d.kuda=8 ;
+ ORDER BY d.por ;
+ INTO CURSOR tlist
+
+i=1
+SELECT "tlist"
+SCAN
+	h3txt='     8.'+ALLTRIM(STR(i))+'. '+tlist.text
+	INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+	madd(h1txt,h2txt,h3txt)
+	i=i+1
+endscan
+
+h1txt='9. Перечень используемой при экспертизе нормативно-технической и методической документации'
+h2txt=''
+h3txt=spisrd[1]
+INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+madd(h1txt,h2txt,h3txt)
+
+
+
+h1txt='10. Перечень приборов и инструментов, использованных при проведении экспертизы'
+h2txt=''
+
+SELECT d.num_doc,d.text;
+ FROM client!doczak d ;
+ WHERE d.num_zak=Num_zakluh and d.kuda=10 ;
+ ORDER BY d.por ;
+ INTO CURSOR tlist
+
+SELECT "tlist"
+SCAN
+	h3txt='     - '+tlist.text
+	INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+	madd(h1txt,h2txt,h3txt)
+endscan
+
+h1txt='11. Перечень документов, остающихся в архиве экспертной организации'
+h2txt=''
+
+h3txt='     - Приказ № '
+h3txt=h3txt+ALLTRIM(zakl.prikaz)+' от '+ALLTRIM(DTOC(zakl.date_prikaz))+'г.'
+h3txt=h3txt+' о назначении комиссии  по обследованию '
+h3txt=h3txt+ar[1,14]
+*h3txt=h3txt+' крана.'
+h3txt=h3txt+'.'
+INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+madd(h1txt,h2txt,h3txt)
+
+SELECT d.num_doc,d.text;
+ FROM client!doczak d ;
+ WHERE d.num_zak=Num_zakluh and d.arhiv AND (d.kuda=31 OR d.kuda=32) ;
+ ORDER BY d.por ;
+ INTO CURSOR tlist
+
+SELECT "tlist"
+SCAN
+	h3txt='     - '+tlist.text
+	IF uderg AND (RECCOUNT("tlist")=RECNO("tlist"))
+		h1txt=''
+		INSERT INTO za (h1, h2, h3,per) VALUES (h1txt,h2txt,h3txt,1)
+	ELSE
+		INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+	ENDIF
+	
+	madd(h1txt,h2txt,h3txt)
+endscan
+
+
+
+SELECT ;
+IIF(ar[1,1]<>0 ,'Председатель комисии:  __________________  ' +ar[1,3],rs())	AS main_chlen,;
+ IIF(ar[2,1]<>0,'Члены комисии:         __________________  ' +ar[2,3],rs())	AS chlen_2,;
+ IIF(ar[3,1]<>0,'                       __________________  ' + ar[3,3],rs())	AS chlen_3,;
+ IIF(ar[4,1]<>0,'                       __________________  ' + ar[4,3],rs())	AS chlen_4,;
+ IIF(ar[5,1]<>0,'                       __________________  ' + ar[5,3],rs())	AS chlen_5;
+ FROM client!zakluh;
+ WHERE	Num_zakluh = zakluh.num_zak;
+ INTO CURSOR zakls
+
+
+
+SELECT za
+ IF prnStatus = .T.
+  REPORT FORM zakl NOCONSOLE TO PRINTER PROMPT 
+ ELSE
+  REPORT FORM zakl PREVIEW 
+ ENDIF
+ 
+*msave()
+ 
+ RETURN .T.
+ 
+
+ 
+ 
+ 

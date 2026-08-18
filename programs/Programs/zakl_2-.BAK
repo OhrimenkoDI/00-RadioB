@@ -1,0 +1,66 @@
+ DO zakl_2 WITH 2124, .F.
+
+*----------------------------------------------------------------------------------
+*	Подрограмма запроса и вывода 1-го листа акта
+*----------------------------------------------------------------------------------
+
+PROCEDURE zakl_2
+PARAMETERS Num_zakluh, prnStatus
+
+
+LOCAL ar[6,11],i,tipcran,lic,h1txt,t2txt,h3txt
+
+ch=chr(13)+chr(10)
+
+
+SELECT ;
+ employee.crlic as lic,;
+ IIF(zakluh.cr1,ar[1,11],rs())	AS crane1,;
+ IIF(zakluh.cr2,ar[2,11],rs())	AS crane2,;
+ IIF(zakluh.cr3,ar[3,11],rs())	AS crane3,;
+ IIF(zakluh.cr4,ar[4,11],rs())	AS crane4,;
+ IIF(zakluh.cr5,ar[5,11],rs())	AS crane5,;
+ IIF(zakluh.cr6,ar[6,11],rs())	AS crane6,;
+ IIF(prikaz.dog_gp=2,;
+  'гарантийное письмо № '	+alltrim(prikaz.num_dog_gp)+' от '+righ('00'+ALLTRIM(str(day(prikaz.date_dog_gp))),2)+'.'+righ('00'+ALLTRIM(str(month(prikaz.date_dog_gp))),2)+'.'+ALLTRIM(str(year(prikaz.date_dog_gp)))+'г.',;
+  'договор № '				+alltrim(prikaz.num_dog_gp)+' от '+righ('00'+ALLTRIM(str(day(prikaz.date_dog_gp))),2)+'.'+righ('00'+ALLTRIM(str(month(prikaz.date_dog_gp))),2)+'.'+ALLTRIM(str(year(prikaz.date_dog_gp)))+'г.') AS dog_gp,;
+client.client		AS	k_client,;
+client.client_k		AS	k_client_k,;
+client.inn			AS	k_inn,;
+client.p_index		AS	k_p_index,;
+client.gorod		AS	k_gorod,;
+client.ulica_dom	AS	k_ulica_dom,;
+client.rasch_sch	AS	k_rasch_sch,;
+client.kor_sch		AS	k_kor_sch,;
+client.bik			AS	k_bik,;
+client.okpo			AS	k_okpo,;
+client.okonx		AS	k_okonx,;
+client.bank			AS	k_bank,; 
+client.li			AS	k_li,;
+client.reestr		AS	k_reestr,;
+client.strax		AS	k_strax;
+FROM client!zakluh,client!prikaz,client!client;
+ WHERE	Num_zakluh = zakluh.num_zak and;
+ 		zakluh.num_prikaz = prikaz.num_prikaz and;
+ 		prikaz.num_client = client.nom_client;
+ INTO CURSOR zakl
+
+
+CREATE CURSOR za(h1 c(250), h2 c(250), h3 MM)
+
+h1txt='1. Вводная часть'
+h2txt='1.1. Основанием для проведения экспертизы является'
+h3txt=zakl.dog_gp
+
+INSERT INTO za (h1, h2, h3) VALUES (h1txt,h2txt,h3txt)
+
+
+
+SELECT za
+ 
+ 
+ RETURN .T.
+ 
+ 
+ 
+ 
