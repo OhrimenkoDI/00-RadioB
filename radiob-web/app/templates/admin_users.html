@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RadioB — пользователи</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <section class="app-screen">
+    <header class="topbar">
+      <div class="topbar-title">RadioB — Пользователи</div>
+      <div class="topbar-user">
+        <span id="users-status" role="status" aria-live="polite"></span>
+        <span id="users-current-user"></span>
+        <a href="/" class="link-btn">К складу</a>
+        <button id="users-logout-btn" class="link-btn">Выйти</button>
+      </div>
+    </header>
+
+    <main class="admin-users-layout">
+      <section class="pane">
+        <h2>Пользователи</h2>
+        <div class="list-wrap admin-users-list">
+          <table class="component-table">
+            <thead>
+              <tr>
+                <th>Логин</th>
+                <th>Имя</th>
+                <th>Роль</th>
+              </tr>
+            </thead>
+            <tbody id="user-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="pane">
+        <h2>Карточка пользователя</h2>
+        <form id="user-form" class="card-form">
+          <label>Логин
+            <input type="text" id="u-username" maxlength="50" autocomplete="off" required />
+          </label>
+          <label>Полное имя
+            <input type="text" id="u-full-name" maxlength="150" autocomplete="off" />
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="u-is-admin" /> Администратор
+          </label>
+          <label>Новый пароль
+            <input type="password" id="u-password" autocomplete="new-password" />
+            <span class="field-hint" id="u-password-hint">При изменении оставьте пустым, чтобы сохранить текущий пароль.</span>
+          </label>
+
+          <div class="btn-row">
+            <button type="button" id="user-btn-edit">Изменить</button>
+            <button type="submit" id="user-btn-save" class="btn-primary" disabled>Сохранить</button>
+            <button type="button" id="user-btn-add">Добавить</button>
+            <button type="button" id="user-btn-delete" class="btn-danger">Удалить</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </section>
+
+  <script src="/static/users.js"></script>
+</body>
+</html>

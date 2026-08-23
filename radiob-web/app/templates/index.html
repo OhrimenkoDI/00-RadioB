@@ -27,7 +27,9 @@
     <header class="topbar">
       <div class="topbar-title">RadioB — Документы</div>
       <div class="topbar-user">
+        <span id="app-status" class="error-text" role="status" aria-live="polite"></span>
         <span id="current-user"></span>
+        <button id="admin-users-btn" class="link-btn" hidden>Пользователи</button>
         <button id="logout-btn" class="link-btn">Выйти</button>
       </div>
     </header>
@@ -59,31 +61,31 @@
         <form id="component-form" class="card-form">
           <div class="grid-3">
             <label>Номинал
-              <input type="text" id="f-nomin" list="dl-nomin-noop" />
+              <input type="text" id="f-nomin" list="dl-nomin-noop" maxlength="100" required />
             </label>
             <label>Значение
-              <input type="number" step="any" id="f-value" />
+              <input type="number" step="0.0001" id="f-value" />
             </label>
             <label>Тип
-              <input type="text" id="f-type" list="dl-types" />
+              <input type="text" id="f-type" list="dl-types" maxlength="50" />
               <datalist id="dl-types"></datalist>
             </label>
           </div>
           <div class="grid-3">
             <label>Корпус
-              <input type="text" id="f-case" list="dl-cases" />
+              <input type="text" id="f-case" list="dl-cases" maxlength="50" />
               <datalist id="dl-cases"></datalist>
             </label>
             <label>Количество
-              <input type="number" step="1" id="f-quantity" />
+              <input type="number" step="1" min="0" id="f-quantity" />
             </label>
             <label>Ячейка
-              <input type="text" id="f-cell" list="dl-cells" />
+              <input type="text" id="f-cell" list="dl-cells" maxlength="20" />
               <datalist id="dl-cells"></datalist>
             </label>
           </div>
           <label>Описание
-            <textarea id="f-description" rows="4"></textarea>
+            <textarea id="f-description" rows="4" maxlength="20000"></textarea>
           </label>
 
           <div class="btn-row">
@@ -107,16 +109,16 @@
 
         <form id="document-form" class="card-form">
           <label>Название
-            <input type="text" id="d-title" />
+            <input type="text" id="d-title" maxlength="150" />
           </label>
           <label>Описание
-            <textarea id="d-comment" rows="4"></textarea>
+            <textarea id="d-comment" rows="4" maxlength="20000"></textarea>
           </label>
           <label>Имя файла
             <input type="text" id="d-filename" readonly />
           </label>
           <label id="d-upload-wrap">Файл
-            <input type="file" id="d-file" />
+            <input type="file" id="d-file" accept=".pdf,.txt,.csv,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.odt,.ods,.zip" />
           </label>
 
           <div class="btn-row">

@@ -77,6 +77,7 @@ body {
 }
 .topbar-title { font-weight: 600; font-size: 16px; }
 .topbar-user { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+.topbar #app-status { margin: 0; min-height: 0; max-width: 420px; }
 .link-btn {
   background: none;
   border: none;
@@ -114,7 +115,7 @@ body {
   gap: 8px;
 }
 
-input[type="text"], input[type="number"], input[type="file"], textarea {
+input[type="text"], input[type="password"], input[type="number"], input[type="file"], textarea {
   width: 100%;
   padding: 7px 9px;
   border: 1px solid var(--border);
@@ -196,7 +197,26 @@ textarea { resize: vertical; }
 .btn-row button#btn-delete:hover,
 .btn-row button#doc-btn-delete:hover { background: var(--danger); color: #fff; }
 
+.admin-users-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(420px, 1.2fr) minmax(320px, 0.8fr);
+  gap: 16px;
+  padding: 16px;
+  align-items: start;
+}
+.admin-users-list { max-height: calc(100vh - 150px); }
+.checkbox-label { flex-direction: row !important; align-items: center; }
+.checkbox-label input { width: auto; }
+.field-hint { color: var(--muted); font-size: 11px; }
+.btn-row .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-row .btn-danger { color: var(--danger); border-color: var(--danger); background: #fff; }
+.btn-row .btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
+.topbar #users-status { margin: 0; min-height: 0; max-width: 420px; }
+.topbar a.link-btn { display: inline-block; }
+
 @media (max-width: 900px) {
   .panes { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: 1fr; }
+  .admin-users-layout { grid-template-columns: 1fr; }
 }

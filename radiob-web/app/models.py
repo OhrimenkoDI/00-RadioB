@@ -1,4 +1,5 @@
 import datetime
+from decimal import Decimal
 
 from sqlalchemy import (
     BigInteger,
@@ -9,6 +10,7 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    CheckConstraint,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -30,11 +32,17 @@ class User(Base):
 
 class Component(Base):
     __tablename__ = "components"
+    __table_args__ = (
+        CheckConstraint("quantity >= 0", name="ck_components_quantity_nonnegative"),
+        CheckConstraint("length(trim(nomin)) > 0", name="ck_components_nomin_nonempty"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    legacy_id: Mapped[int | None] = mapped_column(Integer, nullable=True, unique=True)
+    version_id: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
     type: Mapped[str] = mapped_column(String(50), default="", index=True)
     nomin: Mapped[str] = mapped_column(String(100), default="", index=True)
-    value: Mapped[float | None] = mapped_column(Numeric(14, 4), nullable=True)
+    value: Mapped[Decimal | None] = mapped_column(Numeric(14, 4), nullable=True)
     case_type: Mapped[str] = mapped_column(String(50), default="")
     quantity: Mapped[int] = mapped_column(Integer, default=0)
     cell: Mapped[str] = mapped_column(String(20), default="", index=True)
@@ -59,11 +67,14 @@ class Component(Base):
         back_populates="component", cascade="all, delete-orphan"
     )
 
+    __mapper_args__ = {"version_id_col": version_id}
+
 
 class Document(Base):
     __tablename__ = "documents"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    legacy_id: Mapped[int | None] = mapped_column(Integer, nullable=True, unique=True)
     component_id: Mapped[int] = mapped_column(
         ForeignKey("components.id", ondelete="CASCADE"), nullable=False, index=True
     )

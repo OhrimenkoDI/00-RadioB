@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: radiob
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-radiob}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
       POSTGRES_DB: radiob
     volumes:
       - db-data:/var/lib/postgresql/data
@@ -21,14 +21,20 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql+psycopg://radiob:${POSTGRES_PASSWORD:-radiob}@db:5432/radiob
-      SESSION_SECRET: ${SESSION_SECRET:-please-change-me}
-      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      DATABASE_URL: postgresql+psycopg://radiob:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@db:5432/radiob
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required}
+      SESSION_HTTPS_ONLY: ${SESSION_HTTPS_ONLY:-false}
+      MAX_UPLOAD_SIZE: ${MAX_UPLOAD_SIZE:-52428800}
     ports:
-      - "8000:8000"
+      - "${APP_BIND_ADDRESS:-127.0.0.1}:8000:8000"
     volumes:
       - uploads-data:/srv/app/uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
 
 volumes:
   db-data:
