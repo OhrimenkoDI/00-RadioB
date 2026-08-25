@@ -29,6 +29,7 @@
       <div class="topbar-user">
         <span id="app-status" class="error-text" role="status" aria-live="polite"></span>
         <span id="current-user"></span>
+        <button id="storage-btn" class="link-btn">Места хранения</button>
         <button id="admin-users-btn" class="link-btn" hidden>Пользователи</button>
         <button id="logout-btn" class="link-btn">Выйти</button>
       </div>
@@ -77,10 +78,10 @@
               <datalist id="dl-cases"></datalist>
             </label>
             <label>Количество
-              <input type="number" step="1" min="0" id="f-quantity" />
+              <input type="number" step="1" min="0" id="f-quantity" readonly />
             </label>
             <label>Ячейка
-              <input type="text" id="f-cell" list="dl-cells" maxlength="20" />
+              <input type="text" id="f-cell" list="dl-cells" maxlength="20" readonly />
               <datalist id="dl-cells"></datalist>
             </label>
           </div>
@@ -95,43 +96,116 @@
             <button type="button" id="btn-delete">Удалить</button>
             <button type="button" id="btn-copy">Копировать</button>
           </div>
+
         </form>
+
+        <section class="pane-section documents-section">
+          <h2>Название документов</h2>
+          <input type="text" id="doc-search" placeholder="поиск по названию документа" />
+
+          <div class="list-wrap">
+            <ul id="document-rows" class="document-list"></ul>
+          </div>
+
+          <form id="document-form" class="card-form">
+            <label>Название
+              <input type="text" id="d-title" maxlength="150" />
+            </label>
+            <label>Описание
+              <textarea id="d-comment" rows="4" maxlength="20000"></textarea>
+            </label>
+            <label>Имя файла
+              <input type="text" id="d-filename" readonly />
+            </label>
+            <label id="d-upload-wrap">Файл
+              <input type="file" id="d-file" accept=".pdf,.txt,.csv,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.odt,.ods,.zip" />
+            </label>
+
+            <div class="btn-row">
+              <button type="button" id="doc-btn-download">Скачать</button>
+              <button type="button" id="doc-btn-edit">Изменить</button>
+              <button type="submit" id="doc-btn-save" disabled>Сохранить</button>
+              <button type="button" id="doc-btn-add">Добавить</button>
+              <button type="button" id="doc-btn-delete">Удалить</button>
+            </div>
+          </form>
+        </section>
       </section>
 
-      <!-- RIGHT PANE: documents -->
+      <!-- RIGHT PANE: images and storage balances -->
       <section class="pane pane-right">
-        <h2>Название</h2>
-        <input type="text" id="doc-search" placeholder="поиск по названию документа" />
-
-        <div class="list-wrap">
-          <ul id="document-rows" class="document-list"></ul>
-        </div>
-
-        <form id="document-form" class="card-form">
-          <label>Название
-            <input type="text" id="d-title" maxlength="150" />
-          </label>
-          <label>Описание
-            <textarea id="d-comment" rows="4" maxlength="20000"></textarea>
-          </label>
-          <label>Имя файла
-            <input type="text" id="d-filename" readonly />
-          </label>
-          <label id="d-upload-wrap">Файл
-            <input type="file" id="d-file" accept=".pdf,.txt,.csv,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,.odt,.ods,.zip" />
-          </label>
-
-          <div class="btn-row">
-            <button type="button" id="doc-btn-download">Скачать</button>
-            <button type="button" id="doc-btn-edit">Изменить</button>
-            <button type="submit" id="doc-btn-save" disabled>Сохранить</button>
-            <button type="button" id="doc-btn-add">Добавить</button>
-            <button type="button" id="doc-btn-delete">Удалить</button>
+        <section class="embedded-section">
+          <h2>Изображения детали</h2>
+          <p class="field-hint">Редактирование рисунков доступно только в режиме «Изменить». Изменения применяются после сохранения карточки.</p>
+          <div id="component-images" class="image-grid">
+            <div class="image-drop" data-position="1" tabindex="0"><img alt="Рисунок 1" hidden><span>Рис. 1</span><input type="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden><button type="button" class="image-delete" title="Удалить">×</button></div>
+            <div class="image-drop" data-position="2" tabindex="0"><img alt="Рисунок 2" hidden><span>Рис. 2</span><input type="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden><button type="button" class="image-delete" title="Удалить">×</button></div>
+            <div class="image-drop" data-position="3" tabindex="0"><img alt="Рисунок 3" hidden><span>Рис. 3</span><input type="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden><button type="button" class="image-delete" title="Удалить">×</button></div>
+            <div class="image-drop" data-position="4" tabindex="0"><img alt="Рисунок 4" hidden><span>Рис. 4</span><input type="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden><button type="button" class="image-delete" title="Удалить">×</button></div>
           </div>
-        </form>
+        </section>
+
+        <section class="embedded-section">
+          <h2>Остатки по местам хранения</h2>
+          <div class="list-wrap stock-list-wrap">
+            <table class="component-table">
+              <thead><tr><th>Место</th><th>Количество</th></tr></thead>
+              <tbody id="stock-rows"></tbody>
+            </table>
+          </div>
+          <div class="movement-form grid-3">
+            <label>Операция
+              <select id="movement-type">
+                <option value="receipt">Приход</option>
+                <option value="issue">Расход</option>
+                <option value="move">Перемещение</option>
+              </select>
+            </label>
+            <label id="movement-source-wrap">Откуда<select id="movement-source"></select></label>
+            <label id="movement-destination-wrap">Куда<select id="movement-destination"></select></label>
+            <label>Количество<input type="number" id="movement-quantity" min="1" step="1" value="1"></label>
+            <label class="movement-note">Примечание<input type="text" id="movement-note" maxlength="20000"></label>
+          </div>
+          <div class="btn-row"><button type="button" id="movement-submit">Провести операцию</button></div>
+        </section>
       </section>
     </main>
   </section>
+
+  <dialog id="storage-dialog" class="storage-dialog">
+    <div class="dialog-header">
+      <h1>Места хранения</h1>
+      <button type="button" id="storage-close" aria-label="Закрыть">×</button>
+    </div>
+    <div class="storage-layout">
+      <section>
+        <div class="btn-row"><button type="button" id="location-add">Добавить</button></div>
+        <ul id="location-list" class="location-list"></ul>
+      </section>
+      <form id="location-form" class="card-form">
+        <label>Тип
+          <select id="location-kind">
+            <option value="warehouse">Склад</option>
+            <option value="rack">Стеллаж</option>
+            <option value="box">Коробка</option>
+            <option value="zone">Зона коробки</option>
+          </select>
+        </label>
+        <label>Родитель<select id="location-parent"></select></label>
+        <label>Название<input type="text" id="location-name" maxlength="150" required></label>
+        <label>Описание<textarea id="location-description" rows="5" maxlength="20000"></textarea></label>
+        <div id="location-image" class="image-drop location-image-drop" tabindex="0">
+          <img alt="Изображение места" hidden><span>Изображение: выбрать, перетащить или вставить</span>
+          <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+          <button type="button" class="image-delete" title="Удалить">×</button>
+        </div>
+        <div class="btn-row">
+          <button type="submit" id="location-save">Сохранить</button>
+          <button type="button" id="location-delete">Удалить</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
 
   <script src="/static/app.js"></script>
 </body>

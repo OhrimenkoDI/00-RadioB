@@ -20,7 +20,14 @@ class StaticSecurityContractsTest(unittest.TestCase):
                 yield node, methods
 
     def test_all_unsafe_business_routes_require_csrf(self):
-        for path in ("app/routers/components.py", "app/routers/documents.py", "app/routers/users.py"):
+        for path in (
+            "app/routers/components.py",
+            "app/routers/documents.py",
+            "app/routers/images.py",
+            "app/routers/inventory.py",
+            "app/routers/locations.py",
+            "app/routers/users.py",
+        ):
             for function, methods in self._route_functions(path):
                 if not {"post", "put", "patch", "delete"}.intersection(methods):
                     continue
@@ -31,6 +38,9 @@ class StaticSecurityContractsTest(unittest.TestCase):
         for path in (
             "app/routers/components.py",
             "app/routers/documents.py",
+            "app/routers/images.py",
+            "app/routers/inventory.py",
+            "app/routers/locations.py",
             "app/routers/meta.py",
             "app/routers/users.py",
         ):

@@ -59,7 +59,7 @@ body {
   background: var(--accent);
   color: #fff;
   font-size: 14px;
-  cursor: pointer;
+  cursor: default;
 }
 .login-box button:hover { background: var(--accent-hover); }
 .error-text { color: var(--danger); font-size: 13px; min-height: 18px; margin-bottom: 8px; }
@@ -109,13 +109,21 @@ body {
 
 .pane h2 { margin: 0; font-size: 14px; color: var(--muted); font-weight: 600; }
 
+.pane-section {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .filter-row {
   display: grid;
   grid-template-columns: 1fr auto 140px;
   gap: 8px;
 }
 
-input[type="text"], input[type="password"], input[type="number"], input[type="file"], textarea {
+input[type="text"], input[type="password"], input[type="number"], input[type="file"], textarea, select {
   width: 100%;
   padding: 7px 9px;
   border: 1px solid var(--border);
@@ -176,6 +184,88 @@ textarea { resize: vertical; }
 
 .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
 
+.embedded-section {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.embedded-section h2 { color: var(--text); }
+.pane-right > .embedded-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.image-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.image-drop {
+  min-height: 112px;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  background: #fafbfc;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--muted);
+  text-align: center;
+  padding: 8px;
+}
+.image-grid.editable .image-drop:hover,
+.image-grid.editable .image-drop:focus,
+.image-drop.drag-over,
+.location-image-drop:hover,
+.location-image-drop:focus {
+  border-color: var(--accent);
+  background: var(--row-hover);
+  outline: none;
+}
+.image-drop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.image-drop .image-delete {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--danger);
+  border-radius: 50%;
+  color: var(--danger);
+  background: rgba(255,255,255,0.92);
+  cursor: pointer;
+  display: none;
+}
+.image-grid.editable .image-drop.has-image .image-delete,
+.location-image-drop.has-image .image-delete { display: block; }
+.image-grid.editable .image-drop, .location-image-drop { cursor: pointer; }
+.image-drop.pending-change { border-color: #d08a00; background: #fff8e6; }
+.stock-list-wrap { max-height: 150px; }
+.movement-form { align-items: end; }
+.movement-note { grid-column: span 2; }
+#movement-submit { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.storage-dialog {
+  width: min(980px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+.storage-dialog::backdrop { background: rgba(20, 24, 32, .45); }
+.dialog-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.dialog-header h1 { margin: 0; font-size: 18px; }
+.dialog-header button { border: 0; background: transparent; font-size: 26px; cursor: pointer; }
+.storage-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
+.location-list { list-style: none; margin: 8px 0 0; padding: 4px; border: 1px solid var(--border); border-radius: 6px; max-height: 560px; overflow: auto; }
+.location-list li { padding: 8px; border-radius: 5px; cursor: pointer; }
+.location-list li:hover { background: var(--row-hover); }
+.location-list li.selected { background: var(--row-selected); }
+.location-kind { display: inline-block; min-width: 76px; color: var(--muted); font-size: 11px; }
+.location-image-drop { min-height: 180px; }
+
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .btn-row button {
   padding: 7px 14px;
@@ -219,4 +309,6 @@ textarea { resize: vertical; }
   .panes { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: 1fr; }
   .admin-users-layout { grid-template-columns: 1fr; }
+  .image-grid { grid-template-columns: repeat(2, 1fr); }
+  .storage-layout { grid-template-columns: 1fr; }
 }

@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from app.config import BASE_DIR, SESSION_HTTPS_ONLY, SESSION_SECRET, UPLOAD_DIR
 from app.database import get_db
 from app.models import User
-from app.routers import auth, components, documents, meta, users
+from app.routers import auth, components, documents, images, inventory, locations, meta, users
 from app.security import require_admin
 
 app = FastAPI(title="RadioB")
@@ -31,6 +31,9 @@ templates = Jinja2Templates(directory=BASE_DIR / "app" / "templates")
 app.include_router(auth.router)
 app.include_router(components.router)
 app.include_router(documents.router)
+app.include_router(images.router)
+app.include_router(inventory.router)
+app.include_router(locations.router)
 app.include_router(meta.router)
 app.include_router(users.router)
 

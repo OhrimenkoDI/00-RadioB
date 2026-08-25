@@ -1,5 +1,6 @@
 import datetime
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -113,3 +114,70 @@ class DocumentOut(BaseModel):
     content_type: str
     size_bytes: int
     created_at: datetime.datetime
+
+
+LocationKind = Literal["warehouse", "rack", "box", "zone"]
+
+
+class StorageLocationIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    parent_id: int | None = Field(default=None, ge=1)
+    kind: LocationKind
+    name: str = Field(min_length=1, max_length=150)
+    description: str = Field(default="", max_length=20_000)
+
+
+class StorageLocationUpdate(StorageLocationIn):
+    version_id: int = Field(ge=1)
+
+
+class StorageLocationOut(StorageLocationIn):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    version_id: int
+    image_asset_id: int | None
+    path: str
+    depth: int
+
+
+class ImageAssetOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    original_filename: str
+    content_type: str
+    size_bytes: int
+    url: str
+    position: int | None = None
+
+
+MovementType = Literal["receipt", "issue", "move"]
+
+
+class InventoryMovementIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    component_id: int = Field(ge=1)
+    movement_type: MovementType
+    source_location_id: int | None = Field(default=None, ge=1)
+    destination_location_id: int | None = Field(default=None, ge=1)
+    quantity: int = Field(gt=0)
+    note: str = Field(default="", max_length=20_000)
+
+
+class InventoryMovementOut(BaseModel):
+    id: int
+    component_id: int
+    movement_type: str
+    source_location_id: int | None
+    destination_location_id: int | None
+    source_path: str | None
+    destination_path: str | None
+    quantity: int
+    note: str
+    created_at: datetime.datetime
+
+
+class StockBalanceOut(BaseModel):
+    component_id: int
+    location_id: int
+    location_path: str
+    quantity: int

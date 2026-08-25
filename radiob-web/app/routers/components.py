@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.config import UPLOAD_DIR
 from app.database import get_db
-from app.models import Component, User
+from app.models import Component, ComponentImage, User
 from app.schemas import ComponentIn, ComponentOut, ComponentUpdate
 from app.security import get_current_user, require_admin, verify_csrf
 
@@ -65,6 +65,11 @@ def create_component(
     user: User = Depends(get_current_user),
     csrf: None = Depends(verify_csrf),
 ):
+    if payload.quantity != 0 or payload.cell:
+        raise HTTPException(
+            status_code=422,
+            detail="Начальный остаток добавляется складской операцией после создания компонента",
+        )
     component = Component(**payload.model_dump(), created_by_id=user.id, updated_by_id=user.id)
     db.add(component)
     try:
@@ -88,6 +93,11 @@ def update_component(
         raise HTTPException(status_code=404, detail="Компонент не найден")
     if payload.version_id != component.version_id:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Компонент уже изменён другим пользователем")
+    if payload.quantity != component.quantity or payload.cell != component.cell:
+        raise HTTPException(
+            status_code=422,
+            detail="Количество и место изменяются только складскими операциями",
+        )
     for field, value in payload.model_dump(exclude={"version_id"}).items():
         setattr(component, field, value)
     component.updated_by_id = user.id
@@ -110,6 +120,10 @@ def delete_component(
     if not component:
         raise HTTPException(status_code=404, detail="Компонент не найден")
     component_dir = UPLOAD_DIR / str(component_id)
+    image_paths = [
+        UPLOAD_DIR / row.asset.stored_path
+        for row in db.query(ComponentImage).filter(ComponentImage.component_id == component_id).all()
+    ]
     trash_dir = UPLOAD_DIR / ".trash" / f"component-{component_id}-{uuid.uuid4().hex}"
     quarantined = False
     if component_dir.exists():
@@ -129,4 +143,9 @@ def delete_component(
             shutil.rmtree(trash_dir)
         except OSError:
             logger.exception("Не удалось очистить карантин удалённого компонента %s", component_id)
+    for image_path in image_paths:
+        try:
+            image_path.unlink(missing_ok=True)
+        except OSError:
+            logger.exception("Не удалось удалить изображение компонента %s", component_id)
     return {"ok": True}

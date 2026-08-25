@@ -11,6 +11,12 @@
     currentUser: null,
     componentSnapshot: null,
     documentSnapshot: null,
+    locations: [],
+    selectedLocationId: null,
+    locationMode: "view",
+    stock: [],
+    componentImages: [],
+    componentImageChanges: {},
   };
 
   let csrfToken = "";
@@ -143,12 +149,15 @@
       fillComponentForm(emptyComponent());
       setComponentMode("view");
       clearDocuments();
+      clearComponentStorage();
       loadMeta();
+      loadLocations();
       loadComponents();
       return;
     }
     bootstrapped = true;
     loadMeta();
+    loadLocations();
     loadComponents();
     setComponentMode("view");
     setDocumentMode("view");
@@ -229,12 +238,14 @@
   }
 
   function selectComponent(id) {
+    clearPendingComponentImages();
     state.selectedComponentId = id;
     const c = state.components.find((x) => x.id === id);
     fillComponentForm(c || emptyComponent());
     setComponentMode("view");
     renderComponentRows();
     loadDocuments();
+    loadComponentStorage();
   }
 
   function emptyComponent() {
@@ -266,9 +277,11 @@
   function setComponentMode(mode) {
     state.componentMode = mode;
     const editable = mode === "edit" || mode === "add";
-    ["f-nomin", "f-value", "f-type", "f-case", "f-quantity", "f-cell", "f-description"].forEach((id) => {
+    ["f-nomin", "f-value", "f-type", "f-case", "f-description"].forEach((id) => {
       el(id).disabled = !editable;
     });
+    el("f-quantity").disabled = true;
+    el("f-cell").disabled = true;
     el("btn-save").disabled = !editable;
     el("btn-edit").disabled = mode === "view" && !state.selectedComponentId;
     el("btn-edit").textContent = editable ? "Отменить" : "Изменить";
@@ -280,6 +293,11 @@
     el("filter-cell").disabled = editable;
     el("filter-clear").disabled = editable;
     if (editable && componentRequestController) componentRequestController.abort();
+    el("component-images").classList.toggle("editable", mode === "edit");
+    document.querySelectorAll("#component-images .image-drop").forEach((zone) => {
+      zone.tabIndex = mode === "edit" ? 0 : -1;
+    });
+    renderComponentImages();
   }
 
   el("btn-edit").addEventListener("click", () => {
@@ -292,12 +310,14 @@
       id: state.selectedComponentId,
       value: { ...state.components.find((x) => x.id === state.selectedComponentId) },
     };
+    clearPendingComponentImages();
     setComponentMode("edit");
   });
 
   function cancelComponentEdit() {
     const snapshot = state.componentSnapshot;
     state.componentSnapshot = null;
+    clearPendingComponentImages();
     setComponentMode("view");
     if (snapshot?.id) {
       state.selectedComponentId = snapshot.id;
@@ -305,16 +325,19 @@
       renderComponentRows();
       setComponentMode("view");
       loadDocuments();
+      loadComponentStorage();
     } else {
       state.selectedComponentId = null;
       fillComponentForm(emptyComponent());
       clearDocuments();
+      clearComponentStorage();
       renderComponentRows();
       setComponentMode("view");
     }
   }
 
   function beginComponentAdd(seed = emptyComponent()) {
+    clearPendingComponentImages();
     const current = state.components.find((x) => x.id === state.selectedComponentId);
     state.componentSnapshot = current ? { id: current.id, value: { ...current } } : null;
     state.selectedComponentId = null;
@@ -322,6 +345,7 @@
     renderComponentRows();
     setComponentMode("add");
     clearDocuments();
+    clearComponentStorage();
   }
 
   el("btn-add").addEventListener("click", () => {
@@ -334,6 +358,7 @@
     runMutation(async () => {
       await api(`/api/components/${state.selectedComponentId}`, { method: "DELETE" });
       state.selectedComponentId = null;
+      clearPendingComponentImages();
       fillComponentForm(emptyComponent());
       clearDocuments();
       setComponentMode("view");
@@ -364,6 +389,7 @@
       } else {
         return;
       }
+      await applyComponentImageChanges(saved.id);
       state.componentSnapshot = null;
       setComponentMode("view");
       await loadMeta();
@@ -551,6 +577,361 @@
       setDocumentMode("view");
       await loadDocuments();
       selectDocument(saved.id);
+    });
+  });
+
+  // ---------- Storage locations ----------
+  const locationKindNames = {
+    warehouse: "Склад",
+    rack: "Стеллаж",
+    box: "Коробка",
+    zone: "Зона",
+  };
+  const expectedParentKind = { warehouse: null, rack: "warehouse", box: "rack", zone: "box" };
+
+  async function loadLocations() {
+    try {
+      state.locations = await api("/api/storage-locations");
+      renderLocations();
+      fillLocationParentOptions();
+      fillMovementLocations();
+    } catch (err) {
+      showStatus(err.message);
+    }
+  }
+
+  function renderLocations() {
+    const list = el("location-list");
+    list.innerHTML = "";
+    state.locations.forEach((location) => {
+      const li = document.createElement("li");
+      li.dataset.id = location.id;
+      li.style.paddingLeft = `${8 + location.depth * 18}px`;
+      li.classList.toggle("selected", location.id === state.selectedLocationId);
+      li.innerHTML = `<span class="location-kind">${escapeHtml(locationKindNames[location.kind])}</span>${escapeHtml(location.name)}`;
+      li.addEventListener("click", () => selectLocation(location.id));
+      list.appendChild(li);
+    });
+  }
+
+  function selectLocation(id) {
+    const location = state.locations.find((item) => item.id === id);
+    if (!location) return;
+    state.selectedLocationId = id;
+    el("location-kind").value = location.kind;
+    fillLocationParentOptions();
+    el("location-parent").value = location.parent_id ?? "";
+    el("location-name").value = location.name;
+    el("location-description").value = location.description || "";
+    renderLocationImage(location.image_asset_id ? `/api/images/${location.image_asset_id}` : "");
+    el("location-delete").hidden = !state.currentUser?.is_admin;
+    renderLocations();
+  }
+
+  function resetLocationForm() {
+    state.selectedLocationId = null;
+    el("location-kind").value = "warehouse";
+    el("location-name").value = "";
+    el("location-description").value = "";
+    fillLocationParentOptions();
+    renderLocationImage("");
+    el("location-delete").hidden = true;
+    renderLocations();
+  }
+
+  function fillLocationParentOptions() {
+    const select = el("location-parent");
+    const requiredKind = expectedParentKind[el("location-kind").value];
+    const previous = select.value;
+    select.innerHTML = '<option value="">— нет —</option>';
+    state.locations
+      .filter((item) => item.kind === requiredKind && item.id !== state.selectedLocationId)
+      .forEach((item) => {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.path;
+        select.appendChild(option);
+      });
+    select.disabled = requiredKind === null;
+    if ([...select.options].some((option) => option.value === previous)) select.value = previous;
+  }
+
+  el("storage-btn").addEventListener("click", async () => {
+    await loadLocations();
+    el("storage-dialog").showModal();
+  });
+  el("storage-close").addEventListener("click", () => el("storage-dialog").close());
+  el("location-add").addEventListener("click", resetLocationForm);
+  el("location-kind").addEventListener("change", fillLocationParentOptions);
+
+  el("location-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    runMutation(async () => {
+      const payload = {
+        kind: el("location-kind").value,
+        parent_id: el("location-parent").value ? Number(el("location-parent").value) : null,
+        name: el("location-name").value.trim(),
+        description: el("location-description").value.trim(),
+      };
+      let saved;
+      if (state.selectedLocationId) {
+        const current = state.locations.find((item) => item.id === state.selectedLocationId);
+        saved = await api(`/api/storage-locations/${state.selectedLocationId}`, {
+          method: "PUT",
+          body: JSON.stringify({ ...payload, version_id: current.version_id }),
+        });
+      } else {
+        saved = await api("/api/storage-locations", { method: "POST", body: JSON.stringify(payload) });
+      }
+      await loadLocations();
+      selectLocation(saved.id);
+    });
+  });
+
+  el("location-delete").addEventListener("click", () => {
+    if (!state.selectedLocationId || !confirm("Удалить выбранное место хранения?")) return;
+    runMutation(async () => {
+      await api(`/api/storage-locations/${state.selectedLocationId}`, { method: "DELETE" });
+      resetLocationForm();
+      await loadLocations();
+    });
+  });
+
+  // ---------- Images ----------
+  function setDropImage(zone, url) {
+    const image = zone.querySelector("img");
+    image.hidden = !url;
+    image.src = url || "";
+    zone.classList.toggle("has-image", Boolean(url));
+  }
+
+  function setupDropZone(zone, upload, remove, canEdit = () => true) {
+    const input = zone.querySelector('input[type="file"]');
+    zone.addEventListener("click", (event) => {
+      if (event.target.closest(".image-delete")) return;
+      if (!canEdit()) return;
+      input.click();
+    });
+    input.addEventListener("change", () => {
+      if (canEdit() && input.files[0]) upload(input.files[0]);
+      input.value = "";
+    });
+    ["dragenter", "dragover"].forEach((name) => zone.addEventListener(name, (event) => {
+      event.preventDefault();
+      if (canEdit()) zone.classList.add("drag-over");
+    }));
+    ["dragleave", "drop"].forEach((name) => zone.addEventListener(name, (event) => {
+      event.preventDefault();
+      zone.classList.remove("drag-over");
+    }));
+    zone.addEventListener("drop", (event) => {
+      if (!canEdit()) return;
+      const file = [...event.dataTransfer.files].find((item) => item.type.startsWith("image/"));
+      if (file) upload(file);
+    });
+    zone.addEventListener("paste", (event) => {
+      if (!canEdit()) return;
+      const item = [...event.clipboardData.items].find((entry) => entry.type.startsWith("image/"));
+      if (item) {
+        event.preventDefault();
+        upload(item.getAsFile());
+      }
+    });
+    zone.querySelector(".image-delete").addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (canEdit()) remove();
+    });
+  }
+
+  document.querySelectorAll("#component-images .image-drop").forEach((zone) => {
+    const position = Number(zone.dataset.position);
+    setupDropZone(
+      zone,
+      (file) => stageComponentImage(position, file),
+      () => stageComponentImageDelete(position),
+      () => state.componentMode === "edit",
+    );
+  });
+
+  function clearPendingComponentImages() {
+    Object.values(state.componentImageChanges).forEach((change) => {
+      if (change.previewUrl) URL.revokeObjectURL(change.previewUrl);
+    });
+    state.componentImageChanges = {};
+    renderComponentImages();
+  }
+
+  function stageComponentImage(position, file) {
+    if (state.componentMode !== "edit" || !state.selectedComponentId) return;
+    const previous = state.componentImageChanges[position];
+    if (previous?.previewUrl) URL.revokeObjectURL(previous.previewUrl);
+    state.componentImageChanges[position] = {
+      action: "upload",
+      file,
+      previewUrl: URL.createObjectURL(file),
+    };
+    showStatus("Рисунок подготовлен. Нажмите «Сохранить», чтобы применить изменения.", false);
+    renderComponentImages();
+  }
+
+  function stageComponentImageDelete(position) {
+    if (state.componentMode !== "edit" || !state.selectedComponentId) return;
+    const previous = state.componentImageChanges[position];
+    if (previous?.previewUrl) URL.revokeObjectURL(previous.previewUrl);
+    const original = state.componentImages.find((item) => item.position === position);
+    if (original) {
+      state.componentImageChanges[position] = { action: "delete" };
+      showStatus("Рисунок будет удалён только после сохранения карточки.", false);
+    } else {
+      delete state.componentImageChanges[position];
+    }
+    renderComponentImages();
+  }
+
+  async function applyComponentImageChanges(componentId) {
+    for (const position of [1, 2, 3, 4]) {
+      const change = state.componentImageChanges[position];
+      if (!change) continue;
+      if (change.action === "upload") {
+        const data = new FormData();
+        data.append("file", change.file, change.file.name || "clipboard.png");
+        await api(`/api/components/${componentId}/images/${position}`, { method: "POST", body: data });
+      } else if (
+        change.action === "delete"
+        && state.componentImages.some((item) => item.position === position)
+      ) {
+        await api(`/api/components/${componentId}/images/${position}`, { method: "DELETE" });
+      }
+    }
+    clearPendingComponentImages();
+  }
+
+  function renderComponentImages() {
+    document.querySelectorAll("#component-images .image-drop").forEach((zone) => {
+      const position = Number(zone.dataset.position);
+      const asset = state.componentImages.find((item) => item.position === position);
+      const change = state.componentImageChanges[position];
+      const url = change?.action === "upload"
+        ? change.previewUrl
+        : change?.action === "delete"
+          ? ""
+          : asset ? `${asset.url}?v=${asset.id}` : "";
+      setDropImage(zone, url);
+      zone.classList.toggle("pending-change", Boolean(change));
+    });
+  }
+
+  const locationImageZone = el("location-image");
+  setupDropZone(
+    locationImageZone,
+    async (file) => {
+      if (!state.selectedLocationId) {
+        showStatus("Сначала сохраните место хранения.");
+        return;
+      }
+      await runMutation(async () => {
+        const data = new FormData();
+        data.append("file", file, file.name || "clipboard.png");
+        await api(`/api/storage-locations/${state.selectedLocationId}/image`, { method: "POST", body: data });
+        await loadLocations();
+        selectLocation(state.selectedLocationId);
+      });
+    },
+    async () => {
+      if (!state.selectedLocationId) return;
+      await runMutation(async () => {
+        await api(`/api/storage-locations/${state.selectedLocationId}/image`, { method: "DELETE" });
+        await loadLocations();
+        selectLocation(state.selectedLocationId);
+      });
+    },
+  );
+
+  function renderLocationImage(url) {
+    setDropImage(locationImageZone, url ? `${url}?v=${Date.now()}` : "");
+  }
+
+  // ---------- Inventory ----------
+  function clearComponentStorage() {
+    state.stock = [];
+    state.componentImages = [];
+    renderStock();
+    renderComponentImages();
+    updateMovementForm();
+  }
+
+  async function loadComponentStorage() {
+    if (!state.selectedComponentId) {
+      clearComponentStorage();
+      return;
+    }
+    try {
+      const [stock, images] = await Promise.all([
+        api(`/api/components/${state.selectedComponentId}/stock`),
+        api(`/api/components/${state.selectedComponentId}/images`),
+      ]);
+      state.stock = stock;
+      state.componentImages = images;
+      renderStock();
+      renderComponentImages();
+      updateMovementForm();
+    } catch (err) {
+      showStatus(err.message);
+    }
+  }
+
+  function renderStock() {
+    const body = el("stock-rows");
+    body.innerHTML = "";
+    state.stock.forEach((item) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `<td>${escapeHtml(item.location_path)}</td><td>${item.quantity}</td>`;
+      body.appendChild(row);
+    });
+  }
+
+  function fillMovementLocations() {
+    const usable = state.locations.filter((item) => item.kind === "box" || item.kind === "zone");
+    ["movement-source", "movement-destination"].forEach((id) => {
+      const select = el(id);
+      const previous = select.value;
+      select.innerHTML = '<option value="">— выберите —</option>';
+      usable.forEach((location) => {
+        const option = document.createElement("option");
+        option.value = location.id;
+        option.textContent = location.path;
+        select.appendChild(option);
+      });
+      if ([...select.options].some((option) => option.value === previous)) select.value = previous;
+    });
+    updateMovementForm();
+  }
+
+  function updateMovementForm() {
+    const type = el("movement-type").value;
+    el("movement-source-wrap").classList.toggle("hidden", type === "receipt");
+    el("movement-destination-wrap").classList.toggle("hidden", type === "issue");
+    el("movement-submit").disabled = !state.selectedComponentId || !state.locations.some((item) => ["box", "zone"].includes(item.kind));
+  }
+  el("movement-type").addEventListener("change", updateMovementForm);
+
+  el("movement-submit").addEventListener("click", () => {
+    if (!state.selectedComponentId) return;
+    runMutation(async () => {
+      const type = el("movement-type").value;
+      const payload = {
+        component_id: state.selectedComponentId,
+        movement_type: type,
+        source_location_id: type === "receipt" ? null : Number(el("movement-source").value) || null,
+        destination_location_id: type === "issue" ? null : Number(el("movement-destination").value) || null,
+        quantity: Number(el("movement-quantity").value),
+        note: el("movement-note").value.trim(),
+      };
+      await api("/api/inventory-movements", { method: "POST", body: JSON.stringify(payload) });
+      const componentId = state.selectedComponentId;
+      el("movement-note").value = "";
+      await loadComponents();
+      selectComponent(componentId);
     });
   });
 
