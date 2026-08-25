@@ -73,6 +73,13 @@ class StaticSecurityContractsTest(unittest.TestCase):
         self.assertIn(".env", ignored)
         self.assertIn("uploads/", ignored)
 
+    def test_stylesheet_url_is_cache_busted(self):
+        main = (ROOT / "app/main.py").read_text(encoding="utf-8")
+        self.assertIn("STYLE_VERSION = hashlib.sha256", main)
+        for path in ("app/templates/index.html", "app/templates/admin_users.html"):
+            template = (ROOT / path).read_text(encoding="utf-8")
+            self.assertIn("/static/style.css?v={{ style_version }}", template)
+
 
 if __name__ == "__main__":
     unittest.main()

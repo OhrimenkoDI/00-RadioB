@@ -1,3 +1,4 @@
+import hashlib
 import os
 
 from fastapi import Depends, FastAPI, HTTPException, Request, status
@@ -27,6 +28,9 @@ app.add_middleware(
 
 app.mount("/static", StaticFiles(directory=BASE_DIR / "app" / "static"), name="static")
 templates = Jinja2Templates(directory=BASE_DIR / "app" / "templates")
+STYLE_VERSION = hashlib.sha256(
+    (BASE_DIR / "app" / "static" / "style.css").read_bytes()
+).hexdigest()[:12]
 
 app.include_router(auth.router)
 app.include_router(components.router)
@@ -47,12 +51,18 @@ async def http_exception_handler(request: Request, exc: HTTPException):
 
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(
+        "index.html",
+        {"request": request, "style_version": STYLE_VERSION},
+    )
 
 
 @app.get("/admin/users", response_class=HTMLResponse)
 def admin_users(request: Request, user: User = Depends(require_admin)):
-    return templates.TemplateResponse("admin_users.html", {"request": request})
+    return templates.TemplateResponse(
+        "admin_users.html",
+        {"request": request, "style_version": STYLE_VERSION},
+    )
 
 
 @app.get("/healthz")
